@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Portfolio - Full Stack Developer & Software Engineer. Showcasing projects, skills, and experience.">
+  <meta name="keywords" content="Portfolio, Full Stack Developer, Web Developer, Software Engineer, JavaScript, React, Node.js">
+  <meta name="author" content="Md Irfan Mahmud">
+  
+  <title>Md Irfan Mahmud | Full Stack Developer Portfolio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!-- Google Fonts: Inter, Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glow & Grid Effect -->
+  <div class="bg-decoration">
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+    <div class="glow-orb glow-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span class="brand-bracket">&lt;</span>
+        <span class="brand-text">MD IRFAN MAHMUD</span>
+        <span class="brand-bracket">/&gt;</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active">HOME</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">ABOUT</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">SKILLS</a></li>
+          <li class="nav-item"><a href="#timeline" class="nav-link">TIMELINE</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">PROJECTS</a></li>
+          <li class="nav-item"><a href="#achievements" class="nav-link">ACHIEVEMENTS</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions (Get In Touch CTA) -->
+      <div class="nav-actions">
+        <a href="#contact" class="btn-touch">GET IN TOUCH</a>
+
+        <!-- Hamburger Button for Mobile -->
+        <button class="hamburger-btn" id="hamburger" aria-label="Open mobile navigation menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <!-- Open to Work Badge -->
+          <div class="open-badge">
+            <span class="open-badge-dot"></span>
+            <span>OPEN TO WORK</span>
+          </div>
+
+          <!-- Massive Bold Headline -->
+          <h1 class="hero-headline">
+            <span class="headline-white">I ENGINEER IDEAS</span>
+            <span class="headline-accent">
+              <span id="typewriter">INTO DIGITAL</span><span class="cursor-bar">|</span>
+            </span>
+            <span class="headline-white">REALITY.</span>
+          </h1>
+
+          <!-- Bio Paragraph -->
+          <p class="hero-description">
+            I am Md Irfan Mahmud — a Software Engineering student at Daffodil International University. Driven by high academic standards and programming excellence, I build high-performance software systems and design powerful dark mode digital experiences.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-buttons">
+            <a href="#projects" class="btn-primary-hero">
+              <span>VIEW PROJECTS &rarr;</span>
+            </a>
+            <a href="#contact" class="btn-secondary-hero">
+              <span>CONNECT NOW</span>
+            </a>
+            <a href="cv.png" download="Md_Irfan_Mahmud_CV.png" class="btn-cv-hero" id="cv-download-btn">
+              <i class="fa-solid fa-download"></i>
+              <span>RESUME</span>
+            </a>
+          </div>
+
+          <!-- Minimalist Social Links -->
+          <div class="hero-socials">
+            <span class="social-label">FIND ME:</span>
+            <div class="social-icons">
+              <a href="https://github.com/mdirfanmahmud537" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.facebook.com/md.irfan.mahmud.302607/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+              <a href="https://www.instagram.com/irfan.begeistert/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://wa.me/8801671754565" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="mailto:mdirfanmahmud537@gmail.com" aria-label="Email" class="social-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+              <a href="tel:01671754565" aria-label="Phone" class="social-icon">
+                <i class="fa-solid fa-phone"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Studio Portrait Card (Matching Pratik Barua Reference) -->
+        <div class="hero-visual">
+          <div class="studio-card-wrapper">
+            <div class="studio-portrait-card">
+              <img src="profile.jpg" alt="Md Irfan Mahmud" class="studio-img">
+              <div class="studio-card-overlay"></div>
+              <div class="studio-card-badge">
+                <span class="live-dot"></span>
+                <span class="studio-badge-text">MD IRFAN MAHMUD // SOFTWARE ENGINEER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Statistics Bar -->
+      <div class="container stats-container">
+        <div class="stat-card">
+          <span class="stat-number">3.50</span>
+          <span class="stat-label">Varsity CGPA (5th Sem)</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number">5.00</span>
+          <span class="stat-label">HSC & SSC GPA (All)</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number">BAF Shaheen</span>
+          <span class="stat-label">College (HSC Science)</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number">DIU</span>
+          <span class="stat-label">Software Engineering</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get To Know Me</span>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-col">
+            <h3 class="about-headline">
+              A motivated Software Engineering student turning complex problems into elegant, real-world solutions.
+            </h3>
+            <p class="about-p">
+              A motivated Software Engineering student at Daffodil International University, seeking to build a strong foundation in software development, data science, and emerging technologies.
+            </p>
+            <p class="about-p">
+              I aim to enhance my technical and analytical skills through academic and practical experiences and pursue higher studies in a reputed international university, contributing to innovative and impactful technology solutions.
+            </p>
+
+            <div class="about-info-cards">
+              <div class="info-card">
+                <i class="fa-solid fa-graduation-cap info-icon"></i>
+                <div>
+                  <span class="info-label">Varsity (B.Sc.)</span>
+                  <span class="info-val">Daffodil International University (5th Sem, CGPA 3.50)</span>
+                </div>
+              </div>
+              <div class="info-card">
+                <i class="fa-solid fa-building-columns info-icon"></i>
+                <div>
+                  <span class="info-label">College (HSC)</span>
+                  <span class="info-val">BAF Shaheen College Dhaka (GPA 5.00 All)</span>
+                </div>
+              </div>
+              <div class="info-card">
+                <i class="fa-solid fa-school info-icon"></i>
+                <div>
+                  <span class="info-label">School (SSC)</span>
+                  <span class="info-val">Safiuddin Sarker Academy & College (GPA 5.00 All)</span>
+                </div>
+              </div>
+              <div class="info-card">
+                <i class="fa-solid fa-location-dot info-icon"></i>
+                <div>
+                  <span class="info-label">Address</span>
+                  <span class="info-val">Road: Senior Madrasha, Bonmala, Tongi, Gazipur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-highlights-col">
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h4>Problem Solving</h4>
+                <p>Strong algorithmic foundation, analytical thinking, and efficient data structure implementations.</p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap">
+                <i class="fa-solid fa-pen-nib"></i>
+              </div>
+              <div>
+                <h4>Content Development</h4>
+                <p>Experience in educational content creation, structured presentation materials, and technical writing.</p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div>
+                <h4>Critical Thinking</h4>
+                <p>Analytical evaluation of requirements, debugging logic, and structured problem breakdown.</p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <h4>Negotiation & Networking</h4>
+                <p>Active interpersonal communication, collaborative teamwork, and academic networking.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">What I Work With</span>
+          <h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Filter tabs for skills -->
+        <div class="skills-tabs">
+          <button class="skill-tab active" data-category="all">All Skills</button>
+          <button class="skill-tab" data-category="programming">Programming & DSA</button>
+          <button class="skill-tab" data-category="tools">Tools & Office</button>
+          <button class="skill-tab" data-category="softskills">Expertise & Soft Skills</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Skill item 1: C -->
+          <div class="skill-card" data-category="programming">
+            <div class="skill-icon-box" style="color: #00599C;">
+              <i class="fa-solid fa-code"></i>
+            </div>
+            <h4 class="skill-name">C Programming</h4>
+            <span class="skill-level">Pointers, Memory & File Handling</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+          </div>
+
+          <!-- Skill item 2: Java -->
+          <div class="skill-card" data-category="programming">
+            <div class="skill-icon-box" style="color: #f89820;">
+              <i class="fa-brands fa-java"></i>
+            </div>
+            <h4 class="skill-name">Java</h4>
+            <span class="skill-level">OOP, Classes, Methods & Systems</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+          </div>
+
+          <!-- Skill item 3: DSA -->
+          <div class="skill-card" data-category="programming">
+            <div class="skill-icon-box" style="color: #ef4444;">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h4 class="skill-name">Data Structures & Algorithms (DSA)</h4>
+            <span class="skill-level">Arrays, Linked Lists, Stacks, Queues</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+          </div>
+
+          <!-- Skill item 4: Problem Solving -->
+          <div class="skill-card" data-category="softskills">
+            <div class="skill-icon-box" style="color: #10b981;">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <h4 class="skill-name">Problem Solving</h4>
+            <span class="skill-level">Analytical Logic, Optimization & Debugging</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
+          </div>
+
+          <!-- Skill item 5: Content Development -->
+          <div class="skill-card" data-category="softskills">
+            <div class="skill-icon-box" style="color: #dc2626;">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <h4 class="skill-name">Content Development</h4>
+            <span class="skill-level">Educational & Presentation Content</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+          </div>
+
+          <!-- Skill item 6: Critical Thinking -->
+          <div class="skill-card" data-category="softskills">
+            <div class="skill-icon-box" style="color: #f59e0b;">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h4 class="skill-name">Critical Thinking</h4>
+            <span class="skill-level">Systematic Evaluation & Analysis</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+          </div>
+
+          <!-- Skill item 7: Negotiation & Networking -->
+          <div class="skill-card" data-category="softskills">
+            <div class="skill-icon-box" style="color: #06b6d4;">
+              <i class="fa-solid fa-users-rays"></i>
+            </div>
+            <h4 class="skill-name">Negotiation & Networking</h4>
+            <span class="skill-level">Professional Communication & Outreach</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+          </div>
+
+          <!-- Skill item 8: MS Word -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-box" style="color: #185ABD;">
+              <i class="fa-solid fa-file-word"></i>
+            </div>
+            <h4 class="skill-name">MS Word</h4>
+            <span class="skill-level">Technical Documentation & Formatting</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+          </div>
+
+          <!-- Skill item 9: MS PowerPoint -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-box" style="color: #D24726;">
+              <i class="fa-solid fa-file-powerpoint"></i>
+            </div>
+            <h4 class="skill-name">MS PowerPoint</h4>
+            <span class="skill-level">Slide Decks & Visual Presentation</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+          </div>
+
+          <!-- Skill item 10: Git & GitHub -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-box" style="color: #F05032;">
+              <i class="fa-brands fa-git-alt"></i>
+            </div>
+            <h4 class="skill-name">Git & GitHub</h4>
+            <span class="skill-level">Version Control & Branching</span>
+            <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Works</span>
+          <h2 class="section-title">Recent <span class="gradient-text">Projects</span></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="capstone">Capstone Project</button>
+          <button class="filter-btn" data-filter="academic">Academic Repository</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: Banking Transaction Management System -->
+          <article class="project-card" data-category="capstone">
+            <div class="project-image-box">
+              <div class="project-preview-mockup bg-mock-1">
+                <i class="fa-solid fa-building-columns project-mockup-icon"></i>
+                <span class="mockup-tag">Capstone (SE 133)</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/mdirfanmahmud537/Capstone-Project" target="_blank" rel="noopener noreferrer" class="overlay-btn" title="View Source Code">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">C Language</span>
+                <span class="tag">SE 133 Capstone</span>
+                <span class="tag">File I/O</span>
+                <span class="tag">Multi-Role Auth</span>
+                <span class="tag">Audit Log</span>
+              </div>
+              <h3 class="project-title">Banking Transaction Management System</h3>
+              <p class="project-desc">
+                SE 133 Software Development Capstone Project at DIU. Comprehensive enterprise-grade 1000+ line console application in C with role-based authentication (Admin, Staff, Customer), full transaction management (deposit, withdrawal, account transfer), low balance alerts, audit logging, report generation, and automated file persistence with full backup and restore.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/mdirfanmahmud537/Capstone-Project" target="_blank" rel="noopener noreferrer" class="link-item">
+                  <i class="fa-brands fa-github"></i> View Repository
+                </a>
+                <a href="https://github.com/mdirfanmahmud537/Capstone-Project/blob/main/Banking%20Transaction%20Management%20System" target="_blank" rel="noopener noreferrer" class="link-item live-link">
+                  <i class="fa-solid fa-code"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Academic Work & Coursework Repository -->
+          <article class="project-card" data-category="academic">
+            <div class="project-image-box">
+              <div class="project-preview-mockup bg-mock-2">
+                <i class="fa-solid fa-laptop-code project-mockup-icon"></i>
+                <span class="mockup-tag">Academic Repository</span>
+              </div>
+              <div class="project-overlay">
+                <a href="https://github.com/mdirfanmahmud537/Academic_Work" target="_blank" rel="noopener noreferrer" class="overlay-btn" title="View Source Code">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">C Language</span>
+                <span class="tag">Java / OOP</span>
+                <span class="tag">Algorithms</span>
+                <span class="tag">Semester 01 & 02</span>
+              </div>
+              <h3 class="project-title">Academic Coursework & Algorithmic Problem Solving</h3>
+              <p class="project-desc">
+                Curated university repository for undergraduate Software Engineering coursework and lab tasks at Daffodil International University. Includes structured implementations in C & Java across Semester-01 (Number theory, Prime checks, Floyd's Triangle, Armstrong, GCD/LCM, Palindromes, Fibonacci, BMI Calculator) and Semester-02 (Object-Oriented Programming & systems).
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/mdirfanmahmud537/Academic_Work" target="_blank" rel="noopener noreferrer" class="link-item">
+                  <i class="fa-brands fa-github"></i> View Repository
+                </a>
+                <a href="https://github.com/mdirfanmahmud537/Academic_Work/tree/main/Semester-01" target="_blank" rel="noopener noreferrer" class="link-item live-link">
+                  <i class="fa-solid fa-folder-open"></i> Explore Semester-01
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION (TIMELINE) -->
+    <section class="section experience-section" id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Career Path</span>
+          <h2 class="section-title">Experience & <span class="gradient-text">Education</span></h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Experience Timeline Column -->
+          <div class="timeline-column">
+            <h3 class="timeline-column-title">
+              <i class="fa-solid fa-briefcase"></i> Work Experience
+            </h3>
+
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period">May 2025 - July 2026</span>
+                  <h4 class="timeline-role">Content Development</h4>
+                  <span class="timeline-org">Biopark Coaching</span>
+                  <p class="timeline-desc">
+                    Responsible for educational and presentation content creation, delivering structured learning resources, slide decks, and engaging instructional materials.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period">2025 - 2026</span>
+                  <h4 class="timeline-role">Academic Tutor</h4>
+                  <span class="timeline-org">Private / Academic Mentorship</span>
+                  <p class="timeline-desc">
+                    Taught Science, Mathematics, and Physics to SSC-level students. Provided personalized academic guidance, problem-solving techniques, and comprehensive exam preparation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Timeline Column -->
+          <div class="timeline-column">
+            <h3 class="timeline-column-title">
+              <i class="fa-solid fa-graduation-cap"></i> Education & Academics
+            </h3>
+
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period">2025 - Running (5th Semester)</span>
+                  <h4 class="timeline-role">Bachelor of Software Engineering (Varsity)</h4>
+                  <span class="timeline-org">Daffodil International University (DIU)</span>
+                  <p class="timeline-desc">
+                    Current Standing: <strong>5th Semester</strong> | CGPA: <strong>3.50</strong>. Core studies in Software Engineering, Data Structures & Algorithms, Object-Oriented Programming (C & Java), and Database Management Systems.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period">2023 - 2024</span>
+                  <h4 class="timeline-role">Higher School Certificate (HSC - College)</h4>
+                  <span class="timeline-org">BAF Shaheen College Dhaka</span>
+                  <p class="timeline-desc">
+                    Result: <strong>GPA 5.00 (All) [Golden / Perfect GPA]</strong> | Group: <strong>Science</strong>. Outstanding academic record with top distinction in Higher Mathematics, Physics, Chemistry, and ICT.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <span class="timeline-period">2020 - 2022</span>
+                  <h4 class="timeline-role">Secondary School Certificate (SSC - School)</h4>
+                  <span class="timeline-org">Safiuddin Sarker Academy & College</span>
+                  <p class="timeline-desc">
+                    Result: <strong>GPA 5.00 (All) [Golden / Perfect GPA]</strong> | Group: <strong>Science</strong>. Achieved perfect GPA 5.00 with solid foundation in science and mathematics.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
+    <section class="section achievements-section" id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Credentials & Recognition</span>
+          <h2 class="section-title">Certifications & <span class="gradient-text">Achievements</span></h2>
+          <div class="section-line"></div>
+          <p class="section-subtext">
+            Verified professional credentials from LinkedIn, university capstone honors, and top academic distinctions.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <!-- Achievement Card 1: LinkedIn Verified Credentials -->
+          <div class="achievement-card">
+            <div class="achievement-top">
+              <div class="achievement-icon-box linkedin-icon-box">
+                <i class="fa-brands fa-linkedin"></i>
+              </div>
+              <span class="achievement-badge badge-verified">
+                <i class="fa-solid fa-circle-check"></i> LinkedIn Verified
+              </span>
+            </div>
+            <h3 class="achievement-title">Professional Certifications & Skill Badges</h3>
+            <span class="achievement-issuer">LinkedIn Learning & Professional Network</span>
+            <p class="achievement-desc">
+              Verified certifications in Software Engineering, Problem Solving, and Technical Skill Assessments directly showcased on LinkedIn profile.
+            </p>
+            <div class="achievement-footer">
+              <span class="achievement-meta"><i class="fa-solid fa-shield-halved"></i> Verified Profile</span>
+              <a href="https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/details/certifications/" target="_blank" rel="noopener noreferrer" class="achievement-link">
+                <span>View on LinkedIn</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Achievement Card 2: Academic Excellence GPA 5.00 -->
+          <div class="achievement-card">
+            <div class="achievement-top">
+              <div class="achievement-icon-box gold-icon-box">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class="achievement-badge badge-honor">
+                <i class="fa-solid fa-star"></i> Perfect GPA 5.00
+              </span>
+            </div>
+            <h3 class="achievement-title">Academic Distinction (HSC & SSC GPA 5.00 All)</h3>
+            <span class="achievement-issuer">BAF Shaheen College Dhaka & Safiuddin Sarker Academy</span>
+            <p class="achievement-desc">
+              Achieved highest academic distinction with Golden GPA 5.00 in both Higher Secondary Certificate (HSC) and Secondary School Certificate (SSC) in Science.
+            </p>
+            <div class="achievement-footer">
+              <span class="achievement-meta"><i class="fa-solid fa-calendar"></i> 2020 - 2024</span>
+              <span class="achievement-badge-pill">Board of Intermediate & Secondary Education</span>
+            </div>
+          </div>
+
+          <!-- Achievement Card 3: Software Engineering Capstone Honor -->
+          <div class="achievement-card">
+            <div class="achievement-top">
+              <div class="achievement-icon-box red-icon-box">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <span class="achievement-badge badge-tech">
+                <i class="fa-solid fa-code"></i> Capstone Distinction
+              </span>
+            </div>
+            <h3 class="achievement-title">SE 133 Capstone Project Excellence</h3>
+            <span class="achievement-issuer">Daffodil International University (DIU)</span>
+            <p class="achievement-desc">
+              Successfully engineered and defended the Banking Transaction Management System in C — a comprehensive console application with multi-role auth, file persistence, and audit logging.
+            </p>
+            <div class="achievement-footer">
+              <span class="achievement-meta"><i class="fa-solid fa-code-branch"></i> 1000+ Lines C</span>
+              <a href="https://github.com/mdirfanmahmud537/Capstone-Project" target="_blank" rel="noopener noreferrer" class="achievement-link">
+                <span>View Repository</span>
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Achievement Card 4: Undergraduate Standing (DIU CGPA 3.50) -->
+          <div class="achievement-card">
+            <div class="achievement-top">
+              <div class="achievement-icon-box diu-icon-box">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span class="achievement-badge badge-cgpa">
+                <i class="fa-solid fa-chart-line"></i> CGPA 3.50
+              </span>
+            </div>
+            <h3 class="achievement-title">Undergraduate Software Engineering Standing</h3>
+            <span class="achievement-issuer">Daffodil International University (5th Semester)</span>
+            <p class="achievement-desc">
+              Maintaining strong academic performance with 3.50 CGPA, demonstrating continuous excellence in Data Structures, Algorithms, Object-Oriented Programming (Java/C), and Database Systems.
+            </p>
+            <div class="achievement-footer">
+              <span class="achievement-meta"><i class="fa-solid fa-user-graduate"></i> B.Sc. in SE</span>
+              <a href="https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/" target="_blank" rel="noopener noreferrer" class="achievement-link">
+                <span>LinkedIn Education</span>
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Let's Connect</span>
+          <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+          <div class="section-line"></div>
+          <p class="section-subtext">
+            Have a project in mind, an opportunity, or just want to say hi? My inbox is always open!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Cards -->
+          <div class="contact-info">
+            <h3 class="contact-subtitle">Contact Information</h3>
+            <p class="contact-intro">
+              Feel free to reach out directly via email, phone, or WhatsApp. I usually respond within a few hours!
+            </p>
+
+            <div class="contact-channels">
+              <div class="contact-channel-item">
+                <div class="channel-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="channel-label">Email Me</span>
+                  <a href="mailto:mdirfanmahmud537@gmail.com" class="channel-val">mdirfanmahmud537@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <span class="channel-label">Call Me</span>
+                  <a href="tel:01671754565" class="channel-val">01671754565</a>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                  <span class="channel-label">WhatsApp</span>
+                  <a href="https://wa.me/8801671754565" target="_blank" rel="noopener noreferrer" class="channel-val">+880 1671-754565</a>
+                </div>
+              </div>
+
+              <div class="contact-channel-item">
+                <div class="channel-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="channel-label">Address</span>
+                  <span class="channel-val">Road: Senior Madrasha, Bonmala, Tongi, Gazipur</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links in Contact -->
+            <div class="contact-socials-wrap">
+              <h4>Connect With Me</h4>
+              <div class="social-icons">
+                <a href="https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com/mdirfanmahmud537" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.facebook.com/md.irfan.mahmud.302607/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/irfan.begeistert/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="mailto:mdirfanmahmud537@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="tel:01671754565" class="social-icon" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+                <a href="https://wa.me/8801671754565" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-wrapper">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Your Name <span class="required">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="John Doe" required>
+                  <span class="error-msg" id="name-error">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Your Email <span class="required">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                  <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <input type="text" id="subject" name="subject" placeholder="Project Inquiry / Job Opportunity" required>
+                <span class="error-msg" id="subject-error">Please enter a subject</span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" rows="5" placeholder="Hi, I would like to talk about..." required></textarea>
+                <span class="error-msg" id="message-error">Please enter your message (at least 10 characters)</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+                <span>Send Message</span>
+                <i class="fa-regular fa-paper-plane"></i>
+              </button>
+
+              <div class="form-feedback" id="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <a href="#hero" class="nav-brand">
+          <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="brand-bracket">&lt;</span>
+          <span class="brand-text">MD IRFAN MAHMUD</span>
+          <span class="brand-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">
+          Software Engineering Student @ Daffodil International University. Building high-performance systems and algorithms.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> <strong id="footer-name">Md Irfan Mahmud</strong>. All rights reserved.
+        </p>
+        <p class="footer-credit">
+          Designed & Built with <i class="fa-solid fa-heart" style="color: #ef4444;"></i> in Bangladesh.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Floating Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Scroll to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
