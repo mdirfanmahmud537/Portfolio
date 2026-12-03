@@ -1,0 +1,593 @@
+/**
+ * Portfolio Interactive Controller
+ * - Renders data-driven sections safely via DOM APIs (no untrusted innerHTML)
+ * - Uses IntersectionObserver for ScrollSpy, sticky header, back-to-top, and reveal
+ * - Handles accessible mobile navigation, filters, resume dialog, and real contact delivery
+ */
+(() => {
+  'use strict';
+
+  const data = window.PORTFOLIO_DATA;
+  if (!data) return;
+
+  // --- Lightweight Inline SVG Icon Map (replaces Font Awesome CDN) ---
+  const ICONS = {
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.93 9.93 0 00-8.48 15.14L2 22l5.02-1.52A9.93 9.93 0 1012.04 2m5.79 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.32-1.72-.63-3.02-1.3-4.99-4.36-5.14-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38h.58c.18 0 .43-.07.67.52.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.49 1.53.3.15.48.12.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+  };
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  // --- 1. Render Dynamic Sections from PORTFOLIO_DATA ---
+  function renderSocials(container) {
+    if (!container) return;
+    const frag = document.createDocumentFragment();
+    data.profile.socials.forEach((item) => {
+      const a = el('a', 'social-link');
+      a.href = item.url;
+      a.setAttribute('aria-label', item.label);
+      a.title = item.label;
+      if (item.url.startsWith('http')) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.innerHTML = ICONS[item.icon] || '';
+      frag.appendChild(a);
+    });
+    container.replaceChildren(frag);
+  }
+
+  function renderSkills() {
+    const grid = document.getElementById('skills-grid');
+    if (!grid) return;
+    const categoryNames = {
+      programming: 'Programming & CS',
+      tools: 'Tools & Workflow',
+      softskills: 'Core Strengths'
+    };
+    const frag = document.createDocumentFragment();
+    data.skills.forEach((skill) => {
+      const card = el('article', 'skill-card reveal');
+      card.dataset.category = skill.category;
+
+      const top = el('div', 'skill-top');
+      top.appendChild(el('span', 'skill-badge', categoryNames[skill.category] || skill.category));
+
+      const title = el('h3', '', skill.name);
+      const focus = el('p', 'skill-focus', skill.focus);
+      const detail = el('p', 'skill-detail', skill.detail);
+
+      card.append(top, title, focus, detail);
+      frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
+
+  function buildProjectPicture(image) {
+    if (image.avif || image.webp) {
+      const picture = document.createElement('picture');
+      if (image.avif) {
+        const sAvif = document.createElement('source');
+        sAvif.type = 'image/avif';
+        sAvif.srcset = image.avif2x ? `${image.avif} 640w, ${image.avif2x} 960w` : image.avif;
+        sAvif.sizes = '(max-width: 768px) 92vw, 380px';
+        picture.appendChild(sAvif);
+      }
+      if (image.webp) {
+        const sWebp = document.createElement('source');
+        sWebp.type = 'image/webp';
+        sWebp.srcset = image.webp2x ? `${image.webp} 640w, ${image.webp2x} 960w` : image.webp;
+        sWebp.sizes = '(max-width: 768px) 92vw, 380px';
+        picture.appendChild(sWebp);
+      }
+      const img = document.createElement('img');
+      img.src = image.fallback;
+      img.alt = image.alt;
+      img.width = image.width;
+      img.height = image.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      picture.appendChild(img);
+      return picture;
+    }
+
+    const img = document.createElement('img');
+    img.src = image.fallback;
+    img.alt = image.alt;
+    img.width = image.width;
+    img.height = image.height;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
+  function renderProjects() {
+    const grid = document.getElementById('projects-grid');
+    if (!grid) return;
+    const frag = document.createDocumentFragment();
+
+    data.projects.forEach((project) => {
+      const card = el('article', 'project-card reveal');
+      card.dataset.category = project.category;
+
+      const media = el('div', 'project-media');
+      media.appendChild(buildProjectPicture(project.image));
+
+      const body = el('div', 'project-body');
+      body.appendChild(el('span', 'project-badge', project.badge));
+      body.appendChild(el('h3', '', project.title));
+      body.appendChild(el('p', 'project-desc', project.description));
+
+      const featuresList = el('ul', 'project-features');
+      project.features.forEach((feat) => {
+        featuresList.appendChild(el('li', '', feat));
+      });
+      body.appendChild(featuresList);
+
+      const tagsWrap = el('div', 'tech-tags');
+      project.techStack.forEach((tech) => {
+        tagsWrap.appendChild(el('span', 'tech-tag', tech));
+      });
+      body.appendChild(tagsWrap);
+
+      const actions = el('div', 'project-actions');
+      const ghBtn = el('a', 'btn btn-secondary btn-sm');
+      ghBtn.href = project.githubUrl;
+      ghBtn.target = '_blank';
+      ghBtn.rel = 'noopener noreferrer';
+      ghBtn.innerHTML = `${ICONS.github}<span>Source Code</span>`;
+      actions.appendChild(ghBtn);
+
+      if (project.liveUrl) {
+        const liveBtn = el('a', 'btn btn-primary btn-sm');
+        liveBtn.href = project.liveUrl;
+        liveBtn.target = '_blank';
+        liveBtn.rel = 'noopener noreferrer';
+        liveBtn.innerHTML = `<span>${project.liveLabel || 'Live Demo'}</span>${ICONS.external}`;
+        actions.appendChild(liveBtn);
+      }
+
+      body.appendChild(actions);
+      card.append(media, body);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  function renderTimeline() {
+    const expList = document.getElementById('experience-list');
+    if (expList) {
+      const frag = document.createDocumentFragment();
+      data.experience.forEach((item) => {
+        const card = el('article', 'timeline-card reveal');
+        card.appendChild(el('span', 'timeline-period', item.period));
+        card.appendChild(el('h4', '', item.role));
+        card.appendChild(el('span', 'timeline-org', item.organization));
+        card.appendChild(el('p', '', item.description));
+        frag.appendChild(card);
+      });
+      expList.replaceChildren(frag);
+    }
+
+    const eduList = document.getElementById('education-list');
+    if (eduList) {
+      const frag = document.createDocumentFragment();
+      data.education.forEach((item) => {
+        const card = el('article', 'timeline-card reveal');
+        card.appendChild(el('span', 'timeline-period', item.period));
+        card.appendChild(el('h4', '', item.degree));
+        card.appendChild(el('span', 'timeline-org', item.institution));
+        card.appendChild(el('p', '', item.details));
+        frag.appendChild(card);
+      });
+      eduList.replaceChildren(frag);
+    }
+  }
+
+  function renderHighlights() {
+    const grid = document.getElementById('highlights-grid');
+    if (!grid) return;
+    const frag = document.createDocumentFragment();
+
+    data.highlights.forEach((item) => {
+      const card = el('article', 'highlight-card reveal');
+      card.appendChild(el('span', 'highlight-badge', item.badge));
+      card.appendChild(el('h3', '', item.title));
+      card.appendChild(el('span', 'highlight-issuer', item.issuer));
+      card.appendChild(el('p', '', item.description));
+
+      const footer = el('div', 'highlight-footer');
+      footer.appendChild(el('span', 'highlight-meta', item.meta));
+
+      if (item.url) {
+        const link = el('a', 'highlight-link');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.innerHTML = `<span>${item.linkLabel || 'View'}</span>${ICONS.external}`;
+        footer.appendChild(link);
+      }
+
+      card.appendChild(footer);
+      frag.appendChild(card);
+    });
+
+    grid.replaceChildren(frag);
+  }
+
+  renderSocials(document.getElementById('hero-socials'));
+  renderSocials(document.getElementById('contact-socials'));
+  renderSkills();
+  renderProjects();
+  renderTimeline();
+  renderHighlights();
+
+  // --- 2. Footer Year ---
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // --- 3. Accessible Mobile Navigation ---
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('nav-menu');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+  function setMenuOpen(open) {
+    if (!hamburger || !navMenu) return;
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    navMenu.classList.toggle('is-open', open);
+  }
+
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        navMenu.classList.contains('is-open') &&
+        !navMenu.contains(e.target) &&
+        !hamburger.contains(e.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+        hamburger.focus();
+      }
+    });
+  }
+
+  // --- 4. IntersectionObserver: ScrollSpy, Sticky Navbar & Back to Top ---
+  const navbar = document.getElementById('navbar');
+  const navSentinel = document.getElementById('nav-sentinel');
+  const topSentinel = document.getElementById('top-sentinel');
+  const backToTopBtn = document.getElementById('back-to-top');
+
+  if ('IntersectionObserver' in window) {
+    if (navbar && navSentinel) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      navObserver.observe(navSentinel);
+    }
+
+    if (backToTopBtn && topSentinel) {
+      const topObserver = new IntersectionObserver(
+        (entries) => {
+          backToTopBtn.classList.toggle('show', !entries[0].isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      topObserver.observe(topSentinel);
+    }
+
+    // Active nav link highlighting
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const linkById = new Map(
+      navLinks.map((link) => [link.getAttribute('href')?.replace('#', ''), link])
+    );
+
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeLink = linkById.get(entry.target.id);
+          if (!activeLink) return;
+          navLinks.forEach((l) => l.classList.remove('active'));
+          activeLink.classList.add('active');
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    sections.forEach((section) => spyObserver.observe(section));
+
+    // Lightweight scroll reveal
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      revealEls.forEach((node) => node.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -40px 0px', threshold: 0.05 }
+      );
+      revealEls.forEach((node) => revealObserver.observe(node));
+    }
+  } else {
+    document.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
+  }
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --- 5. Filter Controls (Skills & Projects) ---
+  function setupFilterGroup(buttonSelector, itemSelector, dataAttr) {
+    const buttons = Array.from(document.querySelectorAll(buttonSelector));
+    const items = Array.from(document.querySelectorAll(itemSelector));
+    if (!buttons.length || !items.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset[dataAttr];
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        items.forEach((item) => {
+          const match = value === 'all' || item.dataset.category === value;
+          item.hidden = !match;
+          if (match) item.classList.add('is-visible');
+        });
+      });
+    });
+  }
+
+  setupFilterGroup('[data-skill-filter]', '#skills-grid .skill-card', 'skillFilter');
+  setupFilterGroup('[data-project-filter]', '#projects-grid .project-card', 'projectFilter');
+
+  // --- 6. Resume Preview Modal ---
+  const previewBtn = document.getElementById('resume-preview-btn');
+  const resumeDialog = document.getElementById('resume-dialog');
+  const resumeCloseBtn = document.getElementById('resume-close-btn');
+  const resumeDialogBody = document.getElementById('resume-dialog-body');
+
+  if (previewBtn && resumeDialog && typeof resumeDialog.showModal === 'function') {
+    previewBtn.addEventListener('click', () => {
+      if (resumeDialogBody && !document.getElementById('resume-preview-img')) {
+        const img = document.createElement('img');
+        img.id = 'resume-preview-img';
+        img.src = data.profile.resumePath;
+        img.alt = 'Resume of Md Irfan Mahmud showing education, skills, and experience';
+        img.width = 557;
+        img.height = 795;
+        resumeDialogBody.appendChild(img);
+      }
+      resumeDialog.showModal();
+    });
+
+    if (resumeCloseBtn) {
+      resumeCloseBtn.addEventListener('click', () => resumeDialog.close());
+    }
+
+    resumeDialog.addEventListener('click', (e) => {
+      if (e.target === resumeDialog) resumeDialog.close();
+    });
+  }
+
+  // --- 7. Honest, Secure Contact Form ---
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  const loadedAt = Date.now();
+  let lastSubmitAt = 0;
+
+  function setFieldError(input, message) {
+    const field = input.closest('.form-field');
+    if (!field) return;
+    const errorEl = field.querySelector('.field-error');
+    if (message) {
+      field.classList.add('is-invalid');
+      input.setAttribute('aria-invalid', 'true');
+      if (errorEl) errorEl.textContent = message;
+    } else {
+      field.classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+      if (errorEl) errorEl.textContent = '';
+    }
+  }
+
+  function showFormStatus(type, message, mailtoHref) {
+    if (!formStatus) return;
+    formStatus.hidden = false;
+    formStatus.className = `form-status is-${type}`;
+    formStatus.replaceChildren();
+    formStatus.appendChild(el('p', '', message));
+
+    if (mailtoHref) {
+      const actions = el('div', 'form-fallback-actions');
+      const mailBtn = el('a', 'btn btn-primary btn-sm', 'Open Email App');
+      mailBtn.href = mailtoHref;
+      actions.appendChild(mailBtn);
+
+      const copyBtn = el('button', 'btn btn-secondary btn-sm', 'Copy Email Address');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(data.profile.email);
+          copyBtn.textContent = 'Email Copied';
+        } catch {
+          copyBtn.textContent = data.profile.email;
+        }
+      });
+      actions.appendChild(copyBtn);
+      formStatus.appendChild(actions);
+    }
+  }
+
+  if (contactForm) {
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const subjectInput = document.getElementById('contact-subject');
+    const messageInput = document.getElementById('contact-message');
+    const honeypotInput = document.getElementById('contact-website');
+
+    [nameInput, emailInput, subjectInput, messageInput].forEach((input) => {
+      if (input) {
+        input.addEventListener('input', () => setFieldError(input, ''));
+      }
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Anti-spam checks
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        return;
+      }
+      if (Date.now() - loadedAt < 1500) {
+        showFormStatus('error', 'Please wait a moment before submitting the form.');
+        return;
+      }
+      if (Date.now() - lastSubmitAt < 15000) {
+        showFormStatus('error', 'Please wait a few seconds before sending another message.');
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value.trim();
+      const message = messageInput.value.trim();
+
+      let valid = true;
+      if (name.length < 2) {
+        setFieldError(nameInput, 'Please enter your name (at least 2 characters).');
+        valid = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setFieldError(emailInput, 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (subject.length < 3) {
+        setFieldError(subjectInput, 'Please enter a subject (at least 3 characters).');
+        valid = false;
+      }
+      if (message.length < 10) {
+        setFieldError(messageInput, 'Please enter a message of at least 10 characters.');
+        valid = false;
+      }
+
+      if (!valid) {
+        const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const mailtoSubject = encodeURIComponent(`[Portfolio] ${subject}`);
+      const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const mailtoHref = `mailto:${data.profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+      const cfg = data.contactService || {};
+      const hasEndpoint = typeof cfg.endpoint === 'string' && cfg.endpoint.trim().startsWith('https://');
+      const needsKey = cfg.provider === 'web3forms';
+      const hasKey = !needsKey || (typeof cfg.accessKey === 'string' && cfg.accessKey.trim().length > 8);
+
+      if (!hasEndpoint || !hasKey) {
+        showFormStatus(
+          'info',
+          `Direct form delivery is not yet activated in js/portfolio-data.js. Your message was not submitted automatically—please use your email app or copy ${data.profile.email} below.`,
+          mailtoHref
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const payload = {
+          name,
+          email,
+          subject,
+          message
+        };
+        if (cfg.provider === 'web3forms') {
+          payload.access_key = cfg.accessKey.trim();
+          payload.from_name = 'Portfolio Contact Form';
+        }
+
+        const res = await fetch(cfg.endpoint.trim(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let body = {};
+        try {
+          body = await res.json();
+        } catch {
+          body = {};
+        }
+
+        const accepted =
+          res.ok &&
+          (cfg.provider === 'web3forms' ? body.success === true : body.ok !== false);
+
+        if (!accepted) {
+          throw new Error(body.message || 'Submission could not be verified by the form service.');
+        }
+
+        lastSubmitAt = Date.now();
+        contactForm.reset();
+        showFormStatus(
+          'success',
+          'Thank you — your message has been delivered successfully. I will respond as soon as possible.'
+        );
+      } catch (err) {
+        showFormStatus(
+          'error',
+          `Unable to deliver via the form service (${err.message || 'network error'}). You can send your message directly using your email app below.`,
+          mailtoHref
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  }
+})();

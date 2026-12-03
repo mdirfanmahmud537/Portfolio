@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Banking Transaction Management System C Console Interface Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#15171D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.22" r="0.55">
+      <stop offset="0%" stop-color="#FF334F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <rect x="28" y="24" width="584" height="312" rx="14" fill="#08090C" stroke="#252830" stroke-width="1.5"/>
+  <rect x="28" y="24" width="584" height="38" rx="14" fill="#101217"/>
+  <rect x="28" y="48" width="584" height="14" fill="#101217"/>
+  <line x1="28" y1="62" x2="612" y2="62" stroke="#252830" stroke-width="1"/>
+  <circle cx="52" cy="43" r="5" fill="#FF334F"/>
+  <circle cx="70" cy="43" r="5" fill="#FF7043"/>
+  <circle cx="88" cy="43" r="5" fill="#D4B483"/>
+  <text x="114" y="47" fill="#9CA3AF" font-family="Consolas, monospace" font-size="12" font-weight="600">SE-133 // Banking_Transaction_System.c (1,538 LOC)</text>
+  <text x="50" y="94" fill="#D4B483" font-family="Consolas, monospace" font-size="13" font-weight="700">$ ./bank_cli --role=admin --storage=customers.txt</text>
+  <text x="50" y="122" fill="#9CA3AF" font-family="Consolas, monospace" font-size="12">[AUTH] Verified Session: ROLE_ADMIN | Audit Log: ACTIVE</text>
+  <text x="50" y="146" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">[1] Account Management   [2] Deposit / Withdraw / Transfer</text>
+  <text x="50" y="170" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">[3] Low-Balance Alerts   [4] Statement &amp; Sorted Reports</text>
+  <text x="50" y="194" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">[5] Backup &amp; Restore     [6] Audit Trail (audit_log.txt)</text>
+  <rect x="50" y="216" width="540" height="96" rx="8" fill="#101217" stroke="#252830"/>
+  <text x="68" y="242" fill="#FF334F" font-family="Consolas, monospace" font-size="12" font-weight="700">PERSISTENCE LAYER (| delimited)</text>
+  <text x="68" y="266" fill="#9CA3AF" font-family="Consolas, monospace" font-size="12">1001 | Customer Account | Savings | Bal: $1,250.00 | ACTIVE</text>
+  <text x="68" y="288" fill="#D4B483" font-family="Consolas, monospace" font-size="12">SRS Coverage: FR1-FR24 &amp; NFR1-NFR6 Verified</text>
+</svg>

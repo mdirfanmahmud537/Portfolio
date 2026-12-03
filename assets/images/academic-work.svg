@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Academic Coursework and Algorithms Repository Preview">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#15171D"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="0.2" cy="0.8" r="0.55">
+      <stop offset="0%" stop-color="#D4B483" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <rect width="640" height="360" fill="url(#glow2)"/>
+  <rect x="28" y="24" width="584" height="312" rx="14" fill="#08090C" stroke="#252830" stroke-width="1.5"/>
+  <rect x="28" y="24" width="584" height="38" rx="14" fill="#101217"/>
+  <rect x="28" y="48" width="584" height="14" fill="#101217"/>
+  <line x1="28" y1="62" x2="612" y2="62" stroke="#252830" stroke-width="1"/>
+  <text x="50" y="47" fill="#D4B483" font-family="Consolas, monospace" font-size="12" font-weight="700">mdirfanmahmud537 / Academic_Work</text>
+  <rect x="50" y="84" width="256" height="224" rx="8" fill="#101217" stroke="#252830"/>
+  <text x="68" y="112" fill="#FF334F" font-family="Consolas, monospace" font-size="12" font-weight="700">SEMESTER-01 // C LABS</text>
+  <text x="68" y="140" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ Prime &amp; Range Sieve</text>
+  <text x="68" y="164" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ Armstrong &amp; Perfect</text>
+  <text x="68" y="188" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ GCD &amp; LCM Euclid</text>
+  <text x="68" y="212" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ N-th Fibonacci Sum</text>
+  <text x="68" y="236" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ Floyd's Triangle</text>
+  <text x="68" y="260" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">├─ Palindrome &amp; Digit Sum</text>
+  <text x="68" y="284" fill="#9CA3AF" font-family="Consolas, monospace" font-size="12">└─ BMI Classification</text>
+  <rect x="326" y="84" width="264" height="224" rx="8" fill="#101217" stroke="#252830"/>
+  <text x="344" y="112" fill="#FF7043" font-family="Consolas, monospace" font-size="12" font-weight="700">ALGORITHM SNIPPET</text>
+  <text x="344" y="144" fill="#D4B483" font-family="Consolas, monospace" font-size="12">int gcd(int a, int b) {</text>
+  <text x="344" y="168" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">  while (b != 0) {</text>
+  <text x="344" y="192" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">    int t = a % b;</text>
+  <text x="344" y="216" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">    a = b; b = t;</text>
+  <text x="344" y="240" fill="#F5F5F7" font-family="Consolas, monospace" font-size="12">  }</text>
+  <text x="344" y="264" fill="#D4B483" font-family="Consolas, monospace" font-size="12">  return a;</text>
+  <text x="344" y="288" fill="#D4B483" font-family="Consolas, monospace" font-size="12">}</text>
+</svg>
