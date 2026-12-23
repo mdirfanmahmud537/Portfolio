@@ -1,8 +1,13 @@
 /**
- * Centralized Portfolio Data Configuration
+ * Centralized Portfolio Data Configuration — SINGLE SOURCE OF TRUTH
  * ---------------------------------------------------------------------------
- * Update your personal info, projects, skills, experience, education,
- * credentials, and contact form service settings here without editing index.html.
+ * UPDATE-ON-BUILD RULE: whenever anything new is built, shipped, renamed or
+ * materially changed, update this file in the same round of work — add/edit
+ * the project entry (title, badge, description, techStack, features, image,
+ * githubUrl, liveUrl), refresh skills/stats/highlights, and verify every
+ * link live before pushing. Never leave a stale name, number or dead link.
+ * Personal info, projects, skills, experience, education and highlights all
+ * render from here; index.html only holds static hero/about/contact copy.
  */
 window.PORTFOLIO_DATA = {
   profile: {
@@ -15,7 +20,6 @@ window.PORTFOLIO_DATA = {
     semester: '5th Semester',
     cgpa: '3.50',
     location: 'Tongi, Gazipur, Bangladesh',
-    email: 'mdirfanmahmud537@gmail.com',
     whatsappDisplay: '+880 1671-754565',
     whatsappUrl: 'https://wa.me/8801671754565',
     openToWork: true,
@@ -28,8 +32,7 @@ window.PORTFOLIO_DATA = {
       { label: 'X (Twitter)', url: 'https://x.com/MdIrfanMah9035', icon: 'x' },
       { label: 'Facebook', url: 'https://www.facebook.com/md.irfan.mahmud.302607/', icon: 'facebook' },
       { label: 'Instagram', url: 'https://www.instagram.com/irfan.begeistert/', icon: 'instagram' },
-      { label: 'WhatsApp', url: 'https://wa.me/8801671754565', icon: 'whatsapp' },
-      { label: 'Email', url: 'mailto:mdirfanmahmud537@gmail.com', icon: 'mail' }
+      { label: 'WhatsApp', url: 'https://wa.me/8801671754565', icon: 'whatsapp' }
     ]
   },
 
@@ -41,7 +44,7 @@ window.PORTFOLIO_DATA = {
    *  2. 'formspree' -> endpoint: 'https://formspree.io/f/YOUR_FORM_ID', accessKey: ''
    *
    * Leave endpoint empty ('') until configured; the UI will inform visitors honestly
-   * and provide direct email / copy-email actions without faking submission success.
+   * and provide LinkedIn / WhatsApp contact actions without faking submission success.
    */
   contactService: {
     provider: 'web3forms',
@@ -51,25 +54,46 @@ window.PORTFOLIO_DATA = {
 
   stats: [
     { value: '3.50', label: 'DIU CGPA (5th Sem)' },
-    { value: '5.00', label: 'HSC & SSC GPA (All)' },
-    { value: '5', label: 'Public GitHub Repos' },
-    { value: '326', label: 'Snake Menia Species' }
+    { value: '4,252', label: 'Snake Mania Checklist Species' },
+    { value: '326', label: 'Fully Profiled Species' },
+    { value: '1,538', label: 'Lines C Capstone' }
   ],
 
   skills: [
     {
-      name: 'C Programming',
+      name: 'React & TypeScript',
       category: 'programming',
-      focus: 'Pointers, Structs, Memory & File I/O',
-      detail: 'Built 1,500+ line persistent CLI systems and core algorithmic exercises.',
+      focus: 'Component UIs, Vite, TanStack Query',
+      detail: 'Built the SentinelOps monitoring dashboard frontend with React, TypeScript, Tailwind CSS and Recharts.',
       icon: 'code'
     },
     {
-      name: 'Java',
+      name: 'JavaScript, HTML5 & CSS3',
       category: 'programming',
-      focus: 'Object-Oriented Programming',
-      detail: 'Classes, encapsulation, inheritance, and modular console applications.',
+      focus: 'Responsive Web & PWA Engineering',
+      detail: 'Snake Mania: semantic markup, offline-first PWA, Leaflet atlas and 22-language i18n, live in production.',
+      icon: 'globe'
+    },
+    {
+      name: 'Python & FastAPI',
+      category: 'programming',
+      focus: 'REST APIs, WebSockets, Async Services',
+      detail: 'SentinelOps backend: FastAPI with SQLAlchemy, Alembic, JWT auth, RBAC and a monitoring scheduler.',
       icon: 'terminal'
+    },
+    {
+      name: 'Supabase & PostgreSQL',
+      category: 'programming',
+      focus: 'Relational Data, Auth & Migrations',
+      detail: 'Snake Mania runs on Supabase/PostgreSQL (4,252-species dataset, row-level data, hosted auth); SentinelOps uses PostgreSQL 16.',
+      icon: 'layers'
+    },
+    {
+      name: 'C Programming',
+      category: 'programming',
+      focus: 'Pointers, Structs, Memory & File I/O',
+      detail: 'Built a 1,538-line persistent CLI banking system and core algorithmic exercises.',
+      icon: 'code'
     },
     {
       name: 'Data Structures & Algorithms',
@@ -79,25 +103,18 @@ window.PORTFOLIO_DATA = {
       icon: 'layers'
     },
     {
-      name: 'HTML5, CSS3 & JavaScript',
+      name: 'Java (Currently Learning)',
       category: 'programming',
-      focus: 'Responsive Web & PWA Engineering',
-      detail: 'Semantic markup, performance optimization, interactive UIs, and offline web apps.',
-      icon: 'globe'
+      focus: 'Object-Oriented Programming Coursework',
+      detail: 'Learning classes, encapsulation and inheritance through DIU OOP coursework — not yet a production skill.',
+      icon: 'terminal'
     },
     {
       name: 'Git & GitHub',
       category: 'tools',
-      focus: 'Version Control & GitHub Pages',
-      detail: 'Repository organization, branching, static deployments, and documentation.',
+      focus: 'Version Control, CI & Deployments',
+      detail: 'Repository organization, branching, GitHub Actions CI, GitHub Pages and Cloudflare Pages deployments.',
       icon: 'git'
-    },
-    {
-      name: 'MS Word & PowerPoint',
-      category: 'tools',
-      focus: 'SRS Documentation & Slide Decks',
-      detail: 'Structured technical reports, academic documentation, and instructional slides.',
-      icon: 'file'
     },
     {
       name: 'Problem Solving',
@@ -107,34 +124,27 @@ window.PORTFOLIO_DATA = {
       icon: 'cpu'
     },
     {
-      name: 'Content Development',
+      name: 'Content Development & Mentorship',
       category: 'softskills',
       focus: 'Educational & Technical Materials',
-      detail: 'Creating clear learning decks and structured subject matter guides.',
+      detail: 'Structured learning materials at Biopark Coaching and SSC Science mentoring.',
       icon: 'pen'
-    },
-    {
-      name: 'Critical Thinking & Communication',
-      category: 'softskills',
-      focus: 'Negotiation, Teaching & Networking',
-      detail: 'Translating technical concepts clearly in tutoring and team collaboration.',
-      icon: 'users'
     }
   ],
 
   projects: [
     {
-      id: 'snake-menia',
-      title: 'Snake Menia — Interactive Snake Encyclopedia',
+      id: 'snake-mania',
+      title: 'Snake Mania — Interactive Snake Encyclopedia',
       category: 'web',
-      badge: 'Featured Web App',
+      badge: 'Live Product · Featured',
       description:
-        'An interactive, offline-ready 326-species snake encyclopedia spanning 18 families and 107 genera across every continent except Antarctica, engineered with native localization in 22 languages.',
-      techStack: ['HTML5', 'CSS3', 'Vanilla JS', 'Leaflet.js', 'PWA', 'Supabase'],
+        'A live, offline-ready snake encyclopedia covering all 4,252 checklist species (33 families, 551 genera), with 326 fully profiled species, source-labelled venom data and native localization in 22 languages.',
+      techStack: ['JavaScript', 'HTML5', 'CSS3', 'Supabase', 'PostgreSQL', 'Leaflet.js', 'PWA'],
       features: [
-        '326-species searchable database with taxonomy tree and habitat explorer',
-        'Self-hosted offline Leaflet + Natural Earth world atlas and country directory',
-        'Interactive quiz with badges, species comparison tool, and 22-language i18n'
+        '4,252 checklist species; 326 fully profiled (18 families, 107 genera) with taxonomy and habitat explorers',
+        'Venom status for every species: 1,781 venomous & mildly venomous, 2,049 non-venomous, 422 not yet verified — unknowns shown honestly',
+        '3,223 checklist species with a verified photo; Leaflet world atlas, quiz, comparison tool and 22-language i18n'
       ],
       image: {
         avif: 'assets/images/snake-menia-640.avif',
@@ -142,13 +152,36 @@ window.PORTFOLIO_DATA = {
         webp: 'assets/images/snake-menia-640.webp',
         webp2x: 'assets/images/snake-menia-960.webp',
         fallback: 'assets/images/snake-menia-640.webp',
-        alt: 'Snake Menia Premium web application hero interface showing 326 species archive',
+        alt: 'Snake Mania web application hero interface showing the 4,252-species archive',
         width: 640,
         height: 360
       },
-      githubUrl: 'https://github.com/mdirfanmahmud537/Snake-Menia',
-      liveUrl: 'https://mdirfanmahmud537.github.io/Snake-Menia/',
-      liveLabel: 'Live Demo'
+      githubUrl: 'https://github.com/mdirfanmahmud537/Snake-Mania',
+      liveUrl: 'https://snake-menia.pages.dev',
+      liveLabel: 'Live Site'
+    },
+    {
+      id: 'sentinelops',
+      title: 'SentinelOps — Infrastructure Monitoring & Incident Management',
+      category: 'web',
+      badge: 'Full-Stack · MVP Verified Locally',
+      description:
+        'An open-source infrastructure monitoring and intelligent incident management platform: website/API/TCP/DNS checks, a Python host agent, live WebSocket dashboard, incidents, alerts and public status pages. MVP verified in a local run; not yet publicly deployed.',
+      techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'WebSocket', 'Docker'],
+      features: [
+        'Scheduled monitoring with SSRF-safe checks, deduplicated incidents and alert rules with cooldowns',
+        'JWT auth with owner/admin/engineer/viewer RBAC, workspace isolation and audit logs on every write',
+        'Statistical anomaly detection that reports insufficient data honestly instead of guessing; English + Bengali UI'
+      ],
+      image: {
+        fallback: 'assets/images/sentinelops.svg',
+        alt: 'SentinelOps monitoring dashboard illustration with service health and incident panels',
+        width: 640,
+        height: 360
+      },
+      githubUrl: 'https://github.com/mdirfanmahmud537/SentinelOps',
+      liveUrl: null,
+      liveLabel: null
     },
     {
       id: 'banking-system',
@@ -170,7 +203,7 @@ window.PORTFOLIO_DATA = {
         height: 360
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/Capstone-Project',
-      liveUrl: 'https://github.com/mdirfanmahmud537/Capstone-Project/blob/main/Banking%20Transaction%20Management%20System',
+      liveUrl: 'https://github.com/mdirfanmahmud537/Capstone-Project/blob/main/banking-transaction-management-system.c',
       liveLabel: 'Source Code'
     },
     {
@@ -180,7 +213,7 @@ window.PORTFOLIO_DATA = {
       badge: 'DIU Repository',
       description:
         'Semester-organized undergraduate Software Engineering repository at DIU documenting foundational C programming labs, number theory algorithms, and ongoing OOP coursework.',
-      techStack: ['C Language', 'Java (OOP)', 'Algorithms', 'Problem Solving'],
+      techStack: ['C Language', 'Algorithms', 'Problem Solving', 'Java (learning)'],
       features: [
         'Semester-01 C implementations: Prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd\'s Triangle',
         'Palindrome & Perfect Number algorithms, digit sum, and BMI classification',
@@ -221,7 +254,7 @@ window.PORTFOLIO_DATA = {
       degree: 'B.Sc. in Software Engineering',
       institution: 'Daffodil International University (DIU)',
       details:
-        'CGPA: 3.50. Core coursework in Software Engineering, Data Structures & Algorithms, Object-Oriented Programming (C & Java), and Database Systems.'
+        'CGPA: 3.50. Core coursework in Software Engineering, Data Structures & Algorithms, Object-Oriented Programming (Java, currently learning), and Database Systems.'
     },
     {
       period: '2023 – 2024',
@@ -241,14 +274,24 @@ window.PORTFOLIO_DATA = {
 
   highlights: [
     {
-      badge: 'Web Engineering',
-      title: 'Snake Menia Premium (326 Species)',
-      issuer: 'Live on GitHub Pages',
+      badge: 'Live Product',
+      title: 'Snake Mania (4,252 Species)',
+      issuer: 'Live at snake-menia.pages.dev',
       description:
-        'Built an offline-capable encyclopedia web app with Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.',
-      meta: 'HTML · CSS · JS · PWA',
-      url: 'https://mdirfanmahmud537.github.io/Snake-Menia/',
-      linkLabel: 'Open Live App'
+        'Built and maintain an offline-capable encyclopedia covering all 4,252 checklist species (326 fully profiled), with source-labelled venom data, Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.',
+      meta: 'JavaScript · Supabase · PWA',
+      url: 'https://snake-menia.pages.dev',
+      linkLabel: 'Open Live Site'
+    },
+    {
+      badge: 'Full-Stack Platform',
+      title: 'SentinelOps Monitoring Platform',
+      issuer: 'Open Source · MVP Verified Locally',
+      description:
+        'React + TypeScript dashboard with a Python/FastAPI backend and PostgreSQL: monitoring, incidents, alerts, RBAC and audit logs. Not yet publicly deployed.',
+      meta: 'React · TypeScript · FastAPI',
+      url: 'https://github.com/mdirfanmahmud537/SentinelOps',
+      linkLabel: 'View Repository'
     },
     {
       badge: 'Perfect GPA 5.00',

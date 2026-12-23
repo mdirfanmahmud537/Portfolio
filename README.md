@@ -40,12 +40,22 @@ Portfolio/
   - Zero heavy animated blur orbs or layout-thrashing scroll listeners (`IntersectionObserver` used for ScrollSpy, sticky header, back-to-top, and reveal).
 - **Centralized Content Management:** Edit `js/portfolio-data.js` to update profile details, skills, featured projects, timeline entries, or contact settings without touching HTML markup.
 - **Verified Featured Projects:**
-  1. [Snake Menia](https://mdirfanmahmud537.github.io/Snake-Menia/) — 326-species interactive snake encyclopedia PWA with offline Leaflet atlas and 22-language i18n.
-  2. [Banking Transaction Management System](https://github.com/mdirfanmahmud537/Capstone-Project) — 1,538-line C console application for SE 133 Capstone.
-  3. [Academic_Work](https://github.com/mdirfanmahmud537/Academic_Work) — Semester-organized university coursework and algorithms in C & Java.
-- **Honest Contact Delivery:** Supports Web3Forms or Formspree HTTPS JSON delivery with honeypot spam protection, rate limiting, and explicit email fallback when unconfigured.
+  1. [Snake Mania](https://snake-menia.pages.dev) ([repo](https://github.com/mdirfanmahmud537/Snake-Mania)) — live encyclopedia covering all 4,252 checklist snake species (326 fully profiled; venom 1,781 / 2,049 / 422 unknown; 3,223 verified photos), offline Leaflet atlas and 22-language i18n.
+  2. [SentinelOps](https://github.com/mdirfanmahmud537/SentinelOps) — React + TypeScript / Python + FastAPI infrastructure monitoring and incident management platform. MVP verified locally; not yet publicly deployed.
+  3. [Banking Transaction Management System](https://github.com/mdirfanmahmud537/Capstone-Project) — 1,538-line C console application for SE 133 Capstone.
+  4. [Academic_Work](https://github.com/mdirfanmahmud537/Academic_Work) — Semester-organized university coursework and algorithms in C (Java currently learning).
+- **Honest Contact Delivery:** Supports Web3Forms or Formspree HTTPS JSON delivery with honeypot spam protection, rate limiting, and explicit LinkedIn/WhatsApp fallback when unconfigured.
 
 ---
+
+## Update-on-Build Rule (standing system)
+
+**Whenever anything new is built, shipped, renamed or materially changed, this Portfolio is updated in the same round of work** — no stale names, numbers or dead links.
+
+1. `js/portfolio-data.js` is the single source of truth: add/edit the project entry there (title, badge, description, techStack, features, image, `githubUrl`, `liveUrl`), and refresh `skills`, `stats` and `highlights` to match.
+2. Update the static hero/about/contact copy in `index.html` only when the headline facts change (role, semester, CGPA, featured numbers).
+3. Verify **every** external link live (live site + repo) before pushing; a renamed repo or moved live URL must be fixed everywhere it appears, including this README.
+4. Push, then live-verify the deployed page shows the new entry and working links.
 
 ## How to Update Content
 

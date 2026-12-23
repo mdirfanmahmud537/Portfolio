@@ -428,30 +428,26 @@
     }
   }
 
-  function showFormStatus(type, message, mailtoHref) {
+  function showFormStatus(type, message, showContactActions) {
     if (!formStatus) return;
     formStatus.hidden = false;
     formStatus.className = `form-status is-${type}`;
     formStatus.replaceChildren();
     formStatus.appendChild(el('p', '', message));
 
-    if (mailtoHref) {
+    if (showContactActions) {
       const actions = el('div', 'form-fallback-actions');
-      const mailBtn = el('a', 'btn btn-primary btn-sm', 'Open Email App');
-      mailBtn.href = mailtoHref;
-      actions.appendChild(mailBtn);
+      const linkedinBtn = el('a', 'btn btn-primary btn-sm', 'Message on LinkedIn');
+      linkedinBtn.href = 'https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/';
+      linkedinBtn.target = '_blank';
+      linkedinBtn.rel = 'noopener noreferrer';
+      actions.appendChild(linkedinBtn);
 
-      const copyBtn = el('button', 'btn btn-secondary btn-sm', 'Copy Email Address');
-      copyBtn.type = 'button';
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(data.profile.email);
-          copyBtn.textContent = 'Email Copied';
-        } catch {
-          copyBtn.textContent = data.profile.email;
-        }
-      });
-      actions.appendChild(copyBtn);
+      const whatsappBtn = el('a', 'btn btn-secondary btn-sm', 'Message on WhatsApp');
+      whatsappBtn.href = data.profile.whatsappUrl;
+      whatsappBtn.target = '_blank';
+      whatsappBtn.rel = 'noopener noreferrer';
+      actions.appendChild(whatsappBtn);
       formStatus.appendChild(actions);
     }
   }
@@ -514,10 +510,6 @@
         return;
       }
 
-      const mailtoSubject = encodeURIComponent(`[Portfolio] ${subject}`);
-      const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      const mailtoHref = `mailto:${data.profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
-
       const cfg = data.contactService || {};
       const hasEndpoint = typeof cfg.endpoint === 'string' && cfg.endpoint.trim().startsWith('https://');
       const needsKey = cfg.provider === 'web3forms';
@@ -526,8 +518,8 @@
       if (!hasEndpoint || !hasKey) {
         showFormStatus(
           'info',
-          `Direct form delivery is not yet activated in js/portfolio-data.js. Your message was not submitted automatically—please use your email app or copy ${data.profile.email} below.`,
-          mailtoHref
+          'Direct form delivery is not yet activated. Your message was not submitted automatically—please reach me on LinkedIn or WhatsApp below.',
+          true
         );
         return;
       }
@@ -581,8 +573,8 @@
       } catch (err) {
         showFormStatus(
           'error',
-          `Unable to deliver via the form service (${err.message || 'network error'}). You can send your message directly using your email app below.`,
-          mailtoHref
+          `Unable to deliver via the form service (${err.message || 'network error'}). You can reach me directly on LinkedIn or WhatsApp below.`,
+          true
         );
       } finally {
         submitBtn.disabled = false;

@@ -1657,3 +1657,19 @@ textarea {
     transform: none;
   }
 }
+
+
+/* Motto (hero) — Obsidian Crimson gold accent */
+.motto {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #D4B483;
+}
+.motto span {
+  color: var(--text-secondary, #9CA3AF);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
