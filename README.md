@@ -40,8 +40,8 @@ Portfolio/
   - Zero heavy animated blur orbs or layout-thrashing scroll listeners (`IntersectionObserver` used for ScrollSpy, sticky header, back-to-top, and reveal).
 - **Centralized Content Management:** Edit `js/portfolio-data.js` to update profile details, skills, featured projects, timeline entries, or contact settings without touching HTML markup.
 - **Verified Featured Projects:**
-  1. [Snake Mania](https://snake-menia.pages.dev) ([repo](https://github.com/mdirfanmahmud537/Snake-Mania)) — live encyclopedia covering all 4,252 checklist snake species (326 fully profiled; venom 1,781 / 2,049 / 422 unknown; 3,223 verified photos), offline Leaflet atlas and 22-language i18n.
-  2. [SentinelOps](https://github.com/mdirfanmahmud537/SentinelOps) — React + TypeScript / Python + FastAPI infrastructure monitoring and incident management platform. MVP verified locally; not yet publicly deployed.
+  1. [Snake Mania](https://snake-menia.pages.dev) ([repo](https://github.com/mdirfanmahmud537/Snake-Mania)) — live encyclopedia covering all 4,252 checklist snake species (326 fully profiled; venom 1,810 / 2,143 / 299 unknown; 3,223 verified photos), offline Leaflet atlas and 22-language i18n.
+  2. [SentinelOps](https://sentinelops-e4b.pages.dev) ([repo](https://github.com/mdirfanmahmud537/SentinelOps)) — React + TypeScript / Python + FastAPI infrastructure monitoring and incident management platform. Live demo deployed (Cloudflare Pages + Render + Neon, free tier; backend may take ~1 min to wake).
   3. [Banking Transaction Management System](https://github.com/mdirfanmahmud537/Capstone-Project) — 1,538-line C console application for SE 133 Capstone.
   4. [Academic_Work](https://github.com/mdirfanmahmud537/Academic_Work) — Semester-organized university coursework and algorithms in C (Java currently learning).
 - **Honest Contact Delivery:** Supports Web3Forms or Formspree HTTPS JSON delivery with honeypot spam protection, rate limiting, and explicit LinkedIn/WhatsApp fallback when unconfigured.

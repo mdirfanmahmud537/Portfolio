@@ -58,7 +58,7 @@ Choose either free static-site provider below:
    }
    ```
 
-Until one of these is configured, submitting the form displays an honest status notice with one-click **Open Email App** and **Copy Email Address** buttons.
+Until one of these is configured, submitting the form displays an honest status notice with **Message on LinkedIn** and **Message on WhatsApp** fallback buttons (no fake success).
 
 ---
 

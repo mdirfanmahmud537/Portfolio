@@ -227,6 +227,16 @@
     grid.replaceChildren(frag);
   }
 
+  // Keep hero metrics in sync with the single source of truth (static HTML is the no-JS fallback).
+  document.querySelectorAll('.metrics-bar .metric-item').forEach((item, i) => {
+    const stat = data.stats && data.stats[i];
+    if (!stat) return;
+    const value = item.querySelector('.metric-value');
+    const label = item.querySelector('.metric-label');
+    if (value) value.textContent = stat.value;
+    if (label) label.textContent = stat.label;
+  });
+
   renderSocials(document.getElementById('hero-socials'));
   renderSocials(document.getElementById('contact-socials'));
   renderSkills();

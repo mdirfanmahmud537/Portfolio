@@ -143,7 +143,7 @@ window.PORTFOLIO_DATA = {
       techStack: ['JavaScript', 'HTML5', 'CSS3', 'Supabase', 'PostgreSQL', 'Leaflet.js', 'PWA'],
       features: [
         '4,252 checklist species; 326 fully profiled (18 families, 107 genera) with taxonomy and habitat explorers',
-        'Venom status for every species: 1,781 venomous & mildly venomous, 2,049 non-venomous, 422 not yet verified — unknowns shown honestly',
+        'Venom status for every species: 1,810 venomous & mildly venomous, 2,143 non-venomous, 299 not yet verified — unknowns shown honestly',
         '3,223 checklist species with a verified photo; Leaflet world atlas, quiz, comparison tool and 22-language i18n'
       ],
       image: {
@@ -164,9 +164,9 @@ window.PORTFOLIO_DATA = {
       id: 'sentinelops',
       title: 'SentinelOps — Infrastructure Monitoring & Incident Management',
       category: 'web',
-      badge: 'Full-Stack · MVP Verified Locally',
+      badge: 'Full-Stack · Live Demo',
       description:
-        'An open-source infrastructure monitoring and intelligent incident management platform: website/API/TCP/DNS checks, a Python host agent, live WebSocket dashboard, incidents, alerts and public status pages. MVP verified in a local run; not yet publicly deployed.',
+        'An open-source infrastructure monitoring and intelligent incident management platform: website/API/TCP/DNS checks, a Python host agent, live WebSocket dashboard, incidents, alerts and public status pages. Live demo deployed (Cloudflare Pages + Render + Neon, free tier) — the free-tier backend may take ~1 min to wake.',
       techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'WebSocket', 'Docker'],
       features: [
         'Scheduled monitoring with SSRF-safe checks, deduplicated incidents and alert rules with cooldowns',
@@ -180,8 +180,8 @@ window.PORTFOLIO_DATA = {
         height: 360
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/SentinelOps',
-      liveUrl: null,
-      liveLabel: null
+      liveUrl: 'https://sentinelops-e4b.pages.dev',
+      liveLabel: 'Live Demo'
     },
     {
       id: 'banking-system',
@@ -284,14 +284,14 @@ window.PORTFOLIO_DATA = {
       linkLabel: 'Open Live Site'
     },
     {
-      badge: 'Full-Stack Platform',
+      badge: 'Live Demo',
       title: 'SentinelOps Monitoring Platform',
-      issuer: 'Open Source · MVP Verified Locally',
+      issuer: 'Live Demo · sentinelops-e4b.pages.dev',
       description:
-        'React + TypeScript dashboard with a Python/FastAPI backend and PostgreSQL: monitoring, incidents, alerts, RBAC and audit logs. Not yet publicly deployed.',
+        'React + TypeScript dashboard with a Python/FastAPI backend and PostgreSQL: monitoring, incidents, alerts, RBAC and audit logs. Live demo on Cloudflare Pages + Render + Neon (free tier; backend may take ~1 min to wake).',
       meta: 'React · TypeScript · FastAPI',
-      url: 'https://github.com/mdirfanmahmud537/SentinelOps',
-      linkLabel: 'View Repository'
+      url: 'https://sentinelops-e4b.pages.dev',
+      linkLabel: 'Open Live Demo'
     },
     {
       badge: 'Perfect GPA 5.00',
@@ -315,7 +315,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       badge: 'CGPA 3.50',
-      title: 'Undergraduate SE Standing',
+      title: 'Undergraduate Software Engineering Standing',
       issuer: 'Daffodil International University (5th Semester)',
       description:
         'Maintaining a 3.50 CGPA in Software Engineering while actively building practical systems and web applications.',
