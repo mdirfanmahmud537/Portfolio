@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OBSIDIAN CRIMSON DESIGN SYSTEM
+   OBSIDIAN CRIMSON DESIGN SYSTEM — 2026 refresh (perf + clean modern UI)
    Md Irfan Mahmud — Software Developer & Software Engineering Student
    Performance-first CSS: zero heavy blurs, zero layout-thrashing animations.
    ========================================================================== */
@@ -20,18 +20,10 @@
   src: url('../assets/fonts/outfit-latin.woff2') format('woff2');
 }
 
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
-}
-
 :root {
   /* Obsidian Crimson Palette */
   --bg-primary: #08090C;
-  --bg-secondary: #101217;
+  --bg-secondary: #0D0F14;
   --bg-card: #15171D;
   --bg-elevated: #1B1E26;
   --accent-primary: #FF334F;
@@ -46,14 +38,14 @@
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-full: 9999px;
 
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-accent: 0 8px 24px rgba(255, 51, 79, 0.25);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -81,13 +73,8 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(620px circle at 12% 8%, rgba(255, 51, 79, 0.09), transparent 65%),
-    radial-gradient(540px circle at 88% 18%, rgba(255, 112, 67, 0.06), transparent 65%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  background-position: 0 0, 0 0, center top, center top;
+  background-image: radial-gradient(720px circle at 15% 0%, rgba(255, 51, 79, 0.07), transparent 60%);
+  background-repeat: no-repeat;
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: clip;
@@ -126,7 +113,8 @@ textarea {
 /* --- Accessibility Utilities --- */
 .skip-link {
   position: fixed;
-  top: -100px;
+  transform: translateY(-160%);
+  top: 16px;
   left: 16px;
   z-index: 2000;
   background: var(--accent-primary);
@@ -136,11 +124,11 @@ textarea {
   font-weight: 700;
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius-sm);
-  transition: top var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .skip-link:focus {
-  top: 16px;
+  transform: translateY(0);
 }
 
 .sr-only {
@@ -176,14 +164,16 @@ textarea {
 /* --- Layout Container --- */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .section {
   padding-block: clamp(3.75rem, 7vw, 6rem);
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 .section-alt {
@@ -220,7 +210,7 @@ textarea {
 
 .section-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -246,18 +236,14 @@ textarea {
   gap: 0.55rem;
   min-height: 44px;
   padding: 0.72rem 1.35rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform var(--t-fast) var(--ease),
-              background-color var(--t-fast) var(--ease),
-              border-color var(--t-fast) var(--ease),
-              box-shadow var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
   white-space: nowrap;
 }
 
@@ -316,15 +302,13 @@ textarea {
   z-index: 1000;
   height: 72px;
   background-color: rgba(8, 9, 12, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
-  transition: background-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .navbar.scrolled {
   background-color: rgba(8, 9, 12, 0.98);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .nav-container {
@@ -384,7 +368,7 @@ textarea {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  transition: color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .nav-link:hover,
@@ -502,7 +486,7 @@ textarea {
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -569,10 +553,7 @@ textarea {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  transition: transform var(--t-fast) var(--ease),
-              border-color var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease),
-              background-color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .social-link svg {
@@ -659,15 +640,13 @@ textarea {
   margin-top: clamp(2.5rem, 5vw, 3.75rem);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background-color: var(--border-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  gap: 1rem;
 }
 
 .metric-item {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   padding: 1.35rem 1.15rem;
   text-align: center;
 }
@@ -775,7 +754,7 @@ textarea {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .pillar-card:hover {
@@ -814,9 +793,7 @@ textarea {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease),
-              color var(--t-fast) var(--ease),
-              border-color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .filter-chip:hover {
@@ -846,7 +823,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .skill-card:hover {
@@ -903,13 +880,13 @@ textarea {
 }
 
 .project-card {
-  background-color: var(--bg-card);
+  background: linear-gradient(180deg, var(--bg-elevated), var(--bg-card));
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+  transition: transform var(--t-base) var(--ease);
 }
 
 .project-card:hover {
@@ -1236,7 +1213,7 @@ textarea {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  transition: border-color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .channel-card:hover {
@@ -1305,7 +1282,7 @@ textarea {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 0.95rem;
-  transition: border-color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease);
 }
 
 .form-field textarea {
@@ -1393,7 +1370,7 @@ textarea {
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   padding: 0;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 .resume-dialog::backdrop {
@@ -1512,9 +1489,7 @@ textarea {
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity var(--t-base) var(--ease),
-              transform var(--t-base) var(--ease),
-              visibility var(--t-base);
+  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease), visibility var(--t-base);
 }
 
 .back-to-top.show {
@@ -1529,13 +1504,13 @@ textarea {
 }
 
 /* --- Subtle Scroll Reveal (GPU-only) --- */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 420ms var(--ease), transform 420ms var(--ease);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1561,11 +1536,11 @@ textarea {
   }
 
   .hero-visual {
-    order: -1;
+    order: 0;
   }
 
   .portrait-frame {
-    max-width: 340px;
+    max-width: 300px;
   }
 
   .hamburger-btn {
@@ -1580,13 +1555,11 @@ textarea {
     background-color: var(--bg-secondary);
     border-bottom: 1px solid var(--border-color);
     padding: 1.25rem clamp(1rem, 4vw, 2rem);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
-    transition: opacity var(--t-base) var(--ease),
-                transform var(--t-base) var(--ease),
-                visibility var(--t-base);
+    transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease), visibility var(--t-base);
   }
 
   .nav-menu.is-open {

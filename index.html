@@ -36,11 +36,11 @@
 
   <!-- Preload Critical Fonts & Hero Portrait for Instant LCP -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
-  <link rel="preload" as="image" imagesrcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w" imagesizes="(max-width: 900px) 84vw, 370px" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w" imagesizes="(max-width: 900px) min(84vw, 300px), 370px" fetchpriority="high">
 
+  <script>document.documentElement.classList.add("js")</script>
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261226">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -192,12 +192,12 @@
                   <source
                     type="image/avif"
                     srcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w"
-                    sizes="(max-width: 900px) 84vw, 370px"
+                    sizes="(max-width: 900px) min(84vw, 300px), 370px"
                   >
                   <source
                     type="image/webp"
                     srcset="assets/images/profile-420.webp 420w, assets/images/profile-560.webp 560w, assets/images/profile-760.webp 760w"
-                    sizes="(max-width: 900px) 84vw, 370px"
+                    sizes="(max-width: 900px) min(84vw, 300px), 370px"
                   >
                   <img
                     src="assets/images/profile-760.jpg"
@@ -206,7 +206,7 @@
                     width="420"
                     height="560"
                     loading="eager"
-                    decoding="sync"
+                    decoding="async"
                     fetchpriority="high"
                   >
                 </picture>
@@ -603,7 +603,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="js/portfolio-data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/portfolio-data.js?v=20261226" defer></script>
+  <script src="js/main.js?v=20261226" defer></script>
 </body>
 </html>
