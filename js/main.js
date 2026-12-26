@@ -686,9 +686,39 @@
           body = {};
         }
 
-        const accepted =
+        let accepted =
           res.ok &&
           (cfg.provider === 'web3forms' ? body.success === true : body.ok === true);
+
+        // Worker provider, step 2: the Worker verified Turnstile and
+        // rate limits, but Web3Forms' free plan rejects server-side
+        // submissions, so the browser now submits directly to
+        // Web3Forms with the access key the Worker handed over.
+        if (accepted && cfg.provider === 'worker' && body.delivery) {
+          const deliverRes = await fetch(body.delivery.endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: body.delivery.access_key,
+              from_name: 'Portfolio Contact Form',
+              name,
+              email,
+              subject: `[Portfolio] ${subject}`,
+              message,
+              botcheck: false
+            })
+          });
+          const delivered = await deliverRes.json().catch(() => ({}));
+          // Web3Forms answers success:true for its placeholder key
+          // without sending anything; never treat that as delivered.
+          accepted =
+            deliverRes.ok &&
+            delivered.success === true &&
+            !/insert your actual/i.test(delivered.message || '');
+        }
 
         if (res.status === 503) {
           showFormStatus(

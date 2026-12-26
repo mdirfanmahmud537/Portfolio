@@ -5,7 +5,9 @@
 //
 // Required Worker secrets (set with `wrangler secret put`, never in code):
 //   TURNSTILE_SECRET_KEY   - Cloudflare Turnstile secret key
-//   WEB3FORMS_ACCESS_KEY   - Web3Forms access key (kept server-side)
+//   WEB3FORMS_ACCESS_KEY   - Web3Forms access key (public identifier;
+//                            handed to the browser only after Turnstile
+//                            verification, see handleContact below)
 // Until both are set, /api/contact returns 503 and the page honestly falls
 // back to LinkedIn / WhatsApp. No database, no stored messages, no PII logs.
 
@@ -110,7 +112,7 @@ async function handleContact(request, env) {
 
   // Verify Turnstile server-side (the only trustworthy check).
   const verifyBody = new FormData();
-  verifyBody.append('secret', env.TURNSTILE_SECRET_KEY);
+  verifyBody.append('secret', String(env.TURNSTILE_SECRET_KEY).trim());
   verifyBody.append('response', value.token);
   if (ip !== 'unknown') verifyBody.append('remoteip', ip);
   const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -120,23 +122,22 @@ async function handleContact(request, env) {
   const verify = await verifyRes.json().catch(() => ({}));
   if (!verify.success) return json(403, { ok: false, error: 'turnstile_failed' });
 
-  const deliverRes = await fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      access_key: env.WEB3FORMS_ACCESS_KEY,
-      from_name: 'Portfolio Contact Form',
-      name: value.name,
-      email: value.email,
-      subject: `[Portfolio] ${value.subject}`,
-      message: value.message
-    })
+  // Web3Forms' free plan rejects server-side submissions (403 "This
+  // method is not allowed"; server use needs a paid plan + IP
+  // safelisting, and Worker egress IPs are not stable). Its intended
+  // free path is a browser submission, and the access key is a public
+  // identifier by design (it only routes mail to the owner's inbox).
+  // So: after server-side validation + Turnstile + rate limiting here,
+  // hand the key to this verified browser session and let it submit
+  // directly to Web3Forms. The key never sits in the page source, and
+  // bots must solve Turnstile (and stay under the rate limit) to get it.
+  return json(200, {
+    ok: true,
+    delivery: {
+      endpoint: 'https://api.web3forms.com/submit',
+      access_key: String(env.WEB3FORMS_ACCESS_KEY).trim()
+    }
   });
-  const delivered = await deliverRes.json().catch(() => ({}));
-  if (!deliverRes.ok || delivered.success !== true) {
-    return json(502, { ok: false, error: 'delivery_failed' });
-  }
-  return json(200, { ok: true });
 }
 
 export default {

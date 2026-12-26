@@ -124,7 +124,7 @@ check('no cv.png in build copy list, README or deploy docs',
   !existsSync(join(root, 'cv.png')));
 
 // Cache version + CSP.
-check('cache version 20261226-8', html.includes('?v=20261226-8') && !html.includes('20261226-7'));
+check('cache version 20261226-9', html.includes('?v=20261226-9') && !html.includes('20261226-7'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&
