@@ -191,15 +191,14 @@ window.PORTFOLIO_DATA = {
         'Statistical anomaly detection that reports insufficient data honestly instead of guessing; English + Bengali UI'
       ],
       image: {
-        fallback: 'assets/images/sentinelops.svg',
-        alt: 'SentinelOps monitoring dashboard illustration with service health and incident panels',
+        webp: 'assets/images/sentinelops-640.webp',
+        webp2x: 'assets/images/sentinelops-960.webp',
+        fallback: 'assets/images/sentinelops-640.webp',
+        alt: 'SentinelOps Command Center dashboard screenshot with service health, response-time chart and incidents',
         width: 640,
         height: 360
       },
-      // TODO(owner): image is an illustration, not a real screenshot.
-      // Replace assets/images/sentinelops.svg with a real dashboard
-      // screenshot and set imageKind to 'screenshot'.
-      imageKind: 'illustration',
+      imageKind: 'screenshot',
       caseStudy: {
         problem: 'Monitor websites, APIs, TCP and DNS services and manage the incidents they raise from one platform instead of scattered checks.',
         role: 'Built the full stack: React + TypeScript dashboard, Python/FastAPI backend, PostgreSQL data layer and a Python host agent.',
@@ -224,15 +223,14 @@ window.PORTFOLIO_DATA = {
         'Pipe-delimited text file persistence with automated backup and restore'
       ],
       image: {
-        fallback: 'assets/images/banking-cli.svg',
-        alt: 'Banking Transaction Management System C console architecture preview',
+        webp: 'assets/images/banking-cli-640.webp',
+        webp2x: 'assets/images/banking-cli-960.webp',
+        fallback: 'assets/images/banking-cli-640.webp',
+        alt: 'Banking Transaction Management System terminal screenshot: account created and deposit successful',
         width: 640,
         height: 360
       },
-      // TODO(owner): image is an illustration, not a real screenshot.
-      // Replace assets/images/banking-cli.svg with a real terminal
-      // screenshot and set imageKind to 'screenshot'.
-      imageKind: 'illustration',
+      imageKind: 'screenshot',
       caseStudy: {
         problem: 'Implement the SE 133 capstone SRS (FR1-FR24, NFR1-NFR6) as a working console banking system in C.',
         role: 'Engineered the modular C application: account flows, role-based sessions, reports and file persistence.',
@@ -257,15 +255,14 @@ window.PORTFOLIO_DATA = {
         'Clean semester-wise folder structure for university lab tasks'
       ],
       image: {
-        fallback: 'assets/images/academic-work.svg',
-        alt: 'Academic Work repository structure and C algorithm snippet preview',
+        webp: 'assets/images/academic-work-640.webp',
+        webp2x: 'assets/images/academic-work-960.webp',
+        fallback: 'assets/images/academic-work-640.webp',
+        alt: 'Academic_Work GitHub repository contents listing Semester-01 C programs',
         width: 640,
         height: 360
       },
-      // TODO(owner): image is an illustration, not a real screenshot.
-      // Replace assets/images/academic-work.svg with a real repository
-      // screenshot and set imageKind to 'screenshot'.
-      imageKind: 'illustration',
+      imageKind: 'screenshot',
       caseStudy: {
         problem: 'Keep undergraduate coursework findable and reviewable semester by semester instead of scattered lab files.',
         role: 'Author and maintain the repository: C lab implementations, algorithm exercises and ongoing OOP coursework notes.',
