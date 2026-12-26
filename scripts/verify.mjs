@@ -113,7 +113,7 @@ check('form unconfigured state is honest + fallback',
   main.includes('Direct form delivery is not yet activated') && main.includes('Message on LinkedIn'));
 check('form error state with fallback', main.includes('Unable to deliver via the form service'));
 check('form endpoint unconfigured by default', data.contactService.endpoint === '');
-check('turnstileSiteKey stays empty placeholder', data.contactService.turnstileSiteKey === '');
+check('turnstileSiteKey is the public site key', data.contactService.turnstileSiteKey === '0x4AAAAAAHCh1oySImApKL3O');
 check('github.io fallback shown upfront with LinkedIn/WhatsApp actions',
   main.includes('not yet activated on this host') && main.includes('Message on WhatsApp'));
 check('no cv.png in build copy list, README or deploy docs',
@@ -124,7 +124,7 @@ check('no cv.png in build copy list, README or deploy docs',
   !existsSync(join(root, 'cv.png')));
 
 // Cache version + CSP.
-check('cache version 20261226-7', html.includes('?v=20261226-7') && !html.includes('20261226-6'));
+check('cache version 20261226-8', html.includes('?v=20261226-8') && !html.includes('20261226-7'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&

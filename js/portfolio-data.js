@@ -57,15 +57,13 @@ window.PORTFOLIO_DATA = {
     // Pages (github.io) there is no delivery endpoint, so the form shows
     // a clear "not yet activated" notice with Message on LinkedIn /
     // Message on WhatsApp fallback buttons and sends nothing.
-    // TODO(owner): please create a Cloudflare Turnstile widget for the
-    // Workers hostname and provide the public Site Key to fill in below.
-    // turnstileSiteKey stays '' (placeholder) until you provide it; the
-    // Turnstile Secret Key must never go in this file -- it is set only
+    // Public Turnstile Site Key for the Workers hostname (safe to publish).
+    // The Turnstile Secret Key must never go in this file -- it is set only
     // with `wrangler secret put` (see CLOUDFLARE_DEPLOY.md).
     provider: 'worker',
     endpoint: '',
     accessKey: '',
-    turnstileSiteKey: ''
+    turnstileSiteKey: '0x4AAAAAAHCh1oySImApKL3O'
   },
 
   stats: [
