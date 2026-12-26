@@ -1,6 +1,6 @@
 /**
  * Portfolio Interactive Controller
- * - Renders data-driven sections safely via DOM APIs (no untrusted innerHTML)
+ * - Renders data-driven sections safely via DOM APIs (no innerHTML; text via textContent)
  * - Uses IntersectionObserver for ScrollSpy, sticky header, back-to-top, and reveal
  * - Handles accessible mobile navigation, filters, resume dialog, and real contact delivery
  */
@@ -29,20 +29,51 @@
     return node;
   }
 
+  // Only allow https/mailto/tel links and same-site relative paths from data.
+  // Blocks javascript:, data:, vbscript: and protocol-relative URLs if the
+  // data file is ever fed from a less-trusted source.
+  function safeUrl(url) {
+    if (typeof url !== 'string') return '#';
+    const trimmed = url.trim();
+    if (!trimmed || trimmed.startsWith('//')) return '#';
+    if (/^(https:|mailto:|tel:)/i.test(trimmed)) return trimmed;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return '#';
+    return trimmed;
+  }
+
+  // Parse a trusted, hard-coded SVG icon string without innerHTML.
+  function iconNode(name) {
+    const markup = ICONS[name];
+    if (!markup) return document.createTextNode('');
+    const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+    return document.importNode(doc.documentElement, true);
+  }
+
+  function labelledLink(className, href, label, iconName, iconFirst) {
+    const a = el('a', className);
+    a.href = safeUrl(href);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const text = el('span', '', label);
+    if (iconFirst) a.append(iconNode(iconName), text);
+    else a.append(text, iconNode(iconName));
+    return a;
+  }
+
   // --- 1. Render Dynamic Sections from PORTFOLIO_DATA ---
   function renderSocials(container) {
     if (!container) return;
     const frag = document.createDocumentFragment();
     data.profile.socials.forEach((item) => {
       const a = el('a', 'social-link');
-      a.href = item.url;
+      a.href = safeUrl(item.url);
       a.setAttribute('aria-label', item.label);
       a.title = item.label;
       if (item.url.startsWith('http')) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       }
-      a.innerHTML = ICONS[item.icon] || '';
+      a.appendChild(iconNode(item.icon));
       frag.appendChild(a);
     });
     container.replaceChildren(frag);
@@ -80,19 +111,19 @@
       if (image.avif) {
         const sAvif = document.createElement('source');
         sAvif.type = 'image/avif';
-        sAvif.srcset = image.avif2x ? `${image.avif} 640w, ${image.avif2x} 960w` : image.avif;
+        sAvif.srcset = image.avif2x ? `${safeUrl(image.avif)} 640w, ${safeUrl(image.avif2x)} 960w` : safeUrl(image.avif);
         sAvif.sizes = '(max-width: 768px) 92vw, 380px';
         picture.appendChild(sAvif);
       }
       if (image.webp) {
         const sWebp = document.createElement('source');
         sWebp.type = 'image/webp';
-        sWebp.srcset = image.webp2x ? `${image.webp} 640w, ${image.webp2x} 960w` : image.webp;
+        sWebp.srcset = image.webp2x ? `${safeUrl(image.webp)} 640w, ${safeUrl(image.webp2x)} 960w` : safeUrl(image.webp);
         sWebp.sizes = '(max-width: 768px) 92vw, 380px';
         picture.appendChild(sWebp);
       }
       const img = document.createElement('img');
-      img.src = image.fallback;
+      img.src = safeUrl(image.fallback);
       img.alt = image.alt;
       img.width = image.width;
       img.height = image.height;
@@ -103,7 +134,7 @@
     }
 
     const img = document.createElement('img');
-    img.src = image.fallback;
+    img.src = safeUrl(image.fallback);
     img.alt = image.alt;
     img.width = image.width;
     img.height = image.height;
@@ -142,20 +173,13 @@
       body.appendChild(tagsWrap);
 
       const actions = el('div', 'project-actions');
-      const ghBtn = el('a', 'btn btn-secondary btn-sm');
-      ghBtn.href = project.githubUrl;
-      ghBtn.target = '_blank';
-      ghBtn.rel = 'noopener noreferrer';
-      ghBtn.innerHTML = `${ICONS.github}<span>Source Code</span>`;
-      actions.appendChild(ghBtn);
-
+      actions.appendChild(
+        labelledLink('btn btn-secondary btn-sm', project.githubUrl, 'Source Code', 'github', true)
+      );
       if (project.liveUrl) {
-        const liveBtn = el('a', 'btn btn-primary btn-sm');
-        liveBtn.href = project.liveUrl;
-        liveBtn.target = '_blank';
-        liveBtn.rel = 'noopener noreferrer';
-        liveBtn.innerHTML = `<span>${project.liveLabel || 'Live Demo'}</span>${ICONS.external}`;
-        actions.appendChild(liveBtn);
+        actions.appendChild(
+          labelledLink('btn btn-primary btn-sm', project.liveUrl, project.liveLabel || 'Live Demo', 'external', false)
+        );
       }
 
       body.appendChild(actions);
@@ -212,12 +236,9 @@
       footer.appendChild(el('span', 'highlight-meta', item.meta));
 
       if (item.url) {
-        const link = el('a', 'highlight-link');
-        link.href = item.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.innerHTML = `<span>${item.linkLabel || 'View'}</span>${ICONS.external}`;
-        footer.appendChild(link);
+        footer.appendChild(
+          labelledLink('highlight-link', item.url, item.linkLabel || 'View', 'external', false)
+        );
       }
 
       card.appendChild(footer);
@@ -398,7 +419,7 @@
       if (resumeDialogBody && !document.getElementById('resume-preview-img')) {
         const img = document.createElement('img');
         img.id = 'resume-preview-img';
-        img.src = data.profile.resumePath;
+        img.src = safeUrl(data.profile.resumePath);
         img.alt = 'Resume of Md Irfan Mahmud showing education, skills, and experience';
         img.width = 557;
         img.height = 795;
@@ -417,6 +438,35 @@
   }
 
   // --- 7. Honest, Secure Contact Form ---
+  // Client checks are UX only. Real validation, Turnstile verification and
+  // rate limiting happen server-side in src/worker.js (provider: 'worker').
+  const FIELD_LIMITS = { name: 100, email: 254, subject: 150, message: 5000 };
+  let turnstileToken = '';
+
+  function initTurnstile() {
+    const cfg = data.contactService || {};
+    const container = document.getElementById('turnstile-container');
+    if (!container || !cfg.turnstileSiteKey) return;
+    container.hidden = false;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => {
+      if (window.turnstile) {
+        window.turnstile.render(container, {
+          sitekey: cfg.turnstileSiteKey,
+          theme: 'dark',
+          callback: (token) => { turnstileToken = token; },
+          'expired-callback': () => { turnstileToken = ''; },
+          'error-callback': () => { turnstileToken = ''; }
+        });
+      }
+    };
+    document.head.appendChild(script);
+  }
+  initTurnstile();
+
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('submit-btn');
@@ -454,7 +504,7 @@
       actions.appendChild(linkedinBtn);
 
       const whatsappBtn = el('a', 'btn btn-secondary btn-sm', 'Message on WhatsApp');
-      whatsappBtn.href = data.profile.whatsappUrl;
+      whatsappBtn.href = safeUrl(data.profile.whatsappUrl);
       whatsappBtn.target = '_blank';
       whatsappBtn.rel = 'noopener noreferrer';
       actions.appendChild(whatsappBtn);
@@ -497,6 +547,22 @@
       const message = messageInput.value.trim();
 
       let valid = true;
+      if (name.length > FIELD_LIMITS.name) {
+        setFieldError(nameInput, 'Please keep your name under 100 characters.');
+        valid = false;
+      }
+      if (email.length > FIELD_LIMITS.email) {
+        setFieldError(emailInput, 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (subject.length > FIELD_LIMITS.subject) {
+        setFieldError(subjectInput, 'Please keep the subject under 150 characters.');
+        valid = false;
+      }
+      if (message.length > FIELD_LIMITS.message) {
+        setFieldError(messageInput, 'Please keep your message under 5,000 characters.');
+        valid = false;
+      }
       if (name.length < 2) {
         setFieldError(nameInput, 'Please enter your name (at least 2 characters).');
         valid = false;
@@ -521,9 +587,21 @@
       }
 
       const cfg = data.contactService || {};
-      const hasEndpoint = typeof cfg.endpoint === 'string' && cfg.endpoint.trim().startsWith('https://');
+      // Only same-origin Worker endpoint or the two known form providers.
+      const endpoint = cfg.provider === 'worker'
+        ? '/api/contact'
+        : (typeof cfg.endpoint === 'string' ? cfg.endpoint.trim() : '');
+      const hasEndpoint =
+        endpoint === '/api/contact' ||
+        endpoint === 'https://api.web3forms.com/submit' ||
+        /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
       const needsKey = cfg.provider === 'web3forms';
       const hasKey = !needsKey || (typeof cfg.accessKey === 'string' && cfg.accessKey.trim().length > 8);
+
+      if (cfg.turnstileSiteKey && !turnstileToken) {
+        showFormStatus('error', 'Please complete the human verification check, then send again.');
+        return;
+      }
 
       if (!hasEndpoint || !hasKey) {
         showFormStatus(
@@ -549,15 +627,27 @@
           payload.access_key = cfg.accessKey.trim();
           payload.from_name = 'Portfolio Contact Form';
         }
+        if (cfg.provider === 'worker') {
+          payload.website = honeypotInput ? honeypotInput.value : '';
+          payload['cf-turnstile-response'] = turnstileToken;
+        }
 
-        const res = await fetch(cfg.endpoint.trim(), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        let res;
+        try {
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeoutId);
+        }
 
         let body = {};
         try {
@@ -568,13 +658,16 @@
 
         const accepted =
           res.ok &&
-          (cfg.provider === 'web3forms' ? body.success === true : body.ok !== false);
+          (cfg.provider === 'web3forms' ? body.success === true : body.ok === true);
 
         if (!accepted) {
-          throw new Error(body.message || 'Submission could not be verified by the form service.');
+          // Generic message: never reflect provider/server error text to visitors.
+          throw new Error('submission not accepted');
         }
 
         lastSubmitAt = Date.now();
+        turnstileToken = '';
+        if (window.turnstile) window.turnstile.reset();
         contactForm.reset();
         showFormStatus(
           'success',
@@ -583,7 +676,7 @@
       } catch (err) {
         showFormStatus(
           'error',
-          `Unable to deliver via the form service (${err.message || 'network error'}). You can reach me directly on LinkedIn or WhatsApp below.`,
+          'Unable to deliver via the form service. You can reach me directly on LinkedIn or WhatsApp below.',
           true
         );
       } finally {

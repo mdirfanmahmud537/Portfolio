@@ -1,6 +1,6 @@
 # Deploy to Cloudflare Workers Static Assets
 
-No database, no Worker script — static files only. Free plan is enough.
+No database. Static files plus a small contact Worker (src/worker.js). Free plan is enough.
 
 ## One-time setup (your PC)
 1. Install Node.js 20+ from https://nodejs.org (if not already installed).
@@ -22,7 +22,7 @@ No database, no Worker script — static files only. Free plan is enough.
    npx wrangler deploy
    ```
 4. Wrangler prints your live URL, like
-   `https://md-irfan-mahmud-portfolio.<your-subdomain>.workers.dev`
+   `https://portfolio.<your-subdomain>.workers.dev`
    Open it and check Hero, Projects, Skills, Contact on your phone.
 
 ## Before each redeploy after editing CSS/JS
@@ -31,7 +31,7 @@ because `/css/*` and `/js/*` are cached immutably for a year (see `_headers`).
 HTML itself always revalidates, so content edits show immediately.
 
 ## Optional: custom domain
-Cloudflare dashboard → Workers & Pages → md-irfan-mahmud-portfolio →
+Cloudflare dashboard → Workers & Pages → portfolio →
 Settings → Domains & Routes → Add custom domain. Then update the canonical /
 Open Graph URLs in `index.html` and `sitemap.xml` to the new domain.
 
@@ -39,3 +39,36 @@ Open Graph URLs in `index.html` and `sitemap.xml` to the new domain.
 Chrome DevTools → Lighthouse → Mobile → Analyze, on the deployed URL
 (or https://pagespeed.web.dev). Measure after deploy; if Performance is
 under 90, check the LCP element and font loading first.
+
+## Contact form: Turnstile + server validation (one-time activation)
+
+The form posts to `/api/contact` (src/worker.js), which validates input
+server-side, verifies Cloudflare Turnstile, rate-limits per IP, and forwards
+to Web3Forms with the access key kept as a Worker secret. Until activated it
+returns 503 and the page falls back to LinkedIn / WhatsApp.
+
+1. Cloudflare dashboard → Turnstile → Add widget. Hostname:
+   `portfolio.mdirfanmahmud537.workers.dev`. Copy the **Site Key** (public)
+   and **Secret Key**.
+2. Get a Web3Forms access key at https://web3forms.com (sent to your email).
+3. Set the secrets (never commit them):
+   ```
+   npx wrangler secret put TURNSTILE_SECRET_KEY
+   npx wrangler secret put WEB3FORMS_ACCESS_KEY
+   ```
+4. In `js/portfolio-data.js` set `provider: 'worker'` and
+   `turnstileSiteKey: '<site key>'`, bump the `?v=` query in index.html,
+   rebuild and redeploy.
+5. Optional hard rate limit: dashboard → your zone/Worker → Security →
+   WAF → Rate limiting rule on `/api/contact` (e.g. 5 requests / hour / IP).
+   The Worker's built-in Cache-API limit is approximate (per colo).
+
+Note: `/api/contact` only exists on the Workers domain. On GitHub Pages the
+form cannot deliver and shows the LinkedIn / WhatsApp fallback.
+
+## Security headers check (after deploy)
+```
+curl -sI https://portfolio.mdirfanmahmud537.workers.dev/ | grep -iE "content-security|strict-transport|x-content|x-frame|referrer|permissions"
+```
+Expect CSP (with frame-ancestors 'none'), HSTS, nosniff, DENY. GitHub Pages
+cannot set headers; there the meta CSP in index.html still applies.

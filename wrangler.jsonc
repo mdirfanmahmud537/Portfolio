@@ -1,9 +1,14 @@
 {
-  // Cloudflare Workers Static Assets — no Worker script, no database.
-  "name": "md-irfan-mahmud-portfolio",
+  // Cloudflare Workers Static Assets + contact Worker (src/worker.js).
+  // Name must match the dashboard project or `wrangler deploy` creates a
+  // second Worker. No database. Secrets: TURNSTILE_SECRET_KEY and
+  // WEB3FORMS_ACCESS_KEY via `wrangler secret put` (never in this file).
+  "name": "portfolio",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-26",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }

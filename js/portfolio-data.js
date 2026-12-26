@@ -47,9 +47,14 @@ window.PORTFOLIO_DATA = {
    * and provide LinkedIn / WhatsApp contact actions without faking submission success.
    */
   contactService: {
+    // Preferred: provider 'worker' posts to same-origin /api/contact
+    // (src/worker.js: server validation + Turnstile + rate limit; the
+    // Web3Forms access key then stays a Worker secret, never in this file).
+    // Set turnstileSiteKey (public) after creating a Turnstile widget.
     provider: 'web3forms',
     endpoint: '',
-    accessKey: ''
+    accessKey: '',
+    turnstileSiteKey: ''
   },
 
   stats: [
