@@ -42,10 +42,18 @@
   }
 
   // Parse a trusted, hard-coded SVG icon string without innerHTML.
+  // The xmlns is required: DOMParser with 'image/svg+xml' parses as XML,
+  // so without it the <svg> lands in no namespace and renders as a blank
+  // unknown element (the empty CONNECT boxes). HTML innerHTML would have
+  // supplied the SVG namespace automatically.
   function iconNode(name) {
     const markup = ICONS[name];
     if (!markup) return document.createTextNode('');
-    const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+    const withNs = markup.includes('xmlns=')
+      ? markup
+      : markup.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    const doc = new DOMParser().parseFromString(withNs, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) return document.createTextNode('');
     return document.importNode(doc.documentElement, true);
   }
 
