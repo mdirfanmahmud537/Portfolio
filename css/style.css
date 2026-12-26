@@ -812,17 +812,17 @@ textarea {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .skill-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.4rem;
+  padding: 1rem 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.35rem;
   transition: transform var(--t-fast) var(--ease);
 }
 
@@ -856,19 +856,22 @@ textarea {
 
 .skill-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.12rem;
+  font-size: 1rem;
+  line-height: 1.3;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .skill-focus {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
   color: var(--accent-primary);
 }
 
 .skill-detail {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
@@ -949,20 +952,25 @@ textarea {
 .project-desc {
   font-size: 0.93rem;
   color: var(--text-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-features {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.15rem;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
 }
 
 .project-features li {
   position: relative;
   padding-left: 1.1rem;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 
@@ -1078,116 +1086,6 @@ textarea {
 .timeline-card p {
   font-size: 0.91rem;
   color: var(--text-secondary);
-}
-
-/* --- Highlights & GitHub Strip --- */
-.highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.highlight-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.highlight-badge {
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--highlight-gold);
-  background: rgba(212, 180, 131, 0.1);
-  border: 1px solid rgba(212, 180, 131, 0.25);
-  padding: 0.22rem 0.6rem;
-  border-radius: var(--radius-sm);
-}
-
-.highlight-card h3 {
-  font-family: var(--font-heading);
-  font-size: 1.14rem;
-  font-weight: 700;
-}
-
-.highlight-issuer {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-primary);
-}
-
-.highlight-card p {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-}
-
-.highlight-footer {
-  margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.highlight-meta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.highlight-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-primary);
-  min-height: 36px;
-}
-
-.highlight-link:hover {
-  color: var(--highlight-gold);
-}
-
-.github-banner {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.35rem, 3vw, 2rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.github-banner-copy h3 {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 0.3rem;
-}
-
-.github-banner-copy p {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
-}
-
-.github-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 /* --- Contact Section --- */
@@ -1530,8 +1428,7 @@ textarea {
   .hero-grid,
   .about-grid,
   .timeline-grid,
-  .contact-grid,
-  .highlights-grid {
+  .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1647,16 +1544,13 @@ textarea {
   font-size: 0.92rem;
 }
 
-/* --- Hero v2: PORTFOLIO / Figma-cursor (transform+opacity only) --- */
+/* --- Hero v2: Figma-cursor stage (transform+opacity only) --- */
 .hero2{position:relative;overflow:hidden;background:#050807;padding-block:clamp(1.5rem,4vw,3rem) clamp(2.5rem,5vw,4rem)}
 .hero2-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 38%,rgba(74,222,128,.20),rgba(22,101,52,.10) 45%,transparent 72%)}
 .hero2-inner{position:relative}
 .hero2-stage{position:relative;text-align:center;will-change:transform}
 .hero2-status{margin-bottom:.5rem}
-.hero2-word{font-family:var(--font-heading);font-weight:800;line-height:.95;letter-spacing:.01em;font-size:clamp(3.2rem,12.5vw,11rem);margin:0;color:#f5f5f7;white-space:nowrap}
-.hero2-word .hw{display:inline-block;will-change:transform,opacity}
-.hero2-word .outline{color:transparent;-webkit-text-stroke:2px rgba(245,245,247,.85)}
-.hero2-photo{position:relative;z-index:2;width:min(380px,72vw);margin:clamp(-7rem,-9vw,-3.5rem) auto 0;will-change:transform,opacity}
+.hero2-photo{position:relative;z-index:2;width:min(380px,72vw);margin:1rem auto 0;will-change:transform,opacity}
 .hero2-img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.08);-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);mask-image:linear-gradient(to bottom,#000 72%,transparent 99%)}
 .fig-cursor{position:absolute;z-index:3;display:flex;align-items:flex-start;pointer-events:none;will-change:transform}
 .fig-cursor svg{width:20px;height:20px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
@@ -1678,7 +1572,7 @@ textarea {
 .btn-lime{background:#a3e635;color:#08130b;border-color:#a3e635}
 .btn-lime:hover{background:#bef264}
 .hero2-preview{background:none;border:0;color:var(--text-secondary);font-family:var(--font-mono);font-size:.78rem;text-decoration:underline;cursor:pointer;padding:.4rem 0;display:block;margin-bottom:1rem}
-@media(max-width:760px){.hero2-cols{grid-template-columns:1fr;gap:1.25rem}.hero2-word{font-size:clamp(2.6rem,13.5vw,4.5rem)}.hero2-word .outline{-webkit-text-stroke-width:1.4px}.fc3,.fc4{display:none}.fc1{left:1%}.fc2{right:1%}.hero2-photo{margin-top:-2.8rem}.hero2-select{margin-top:-1.5rem}}
+@media(max-width:760px){.hero2-cols{grid-template-columns:1fr;gap:1.25rem}.fig-cursor{display:none}.hero2-photo{margin-top:.75rem}.hero2-select{margin-top:-1.5rem}}
 @media(prefers-reduced-motion:reduce){.type-caret{animation:none}.hero2-select{opacity:1}}
 
 /* --- Bug-fix round 2026-12-26 --- */
@@ -1691,19 +1585,16 @@ html.lenis,html.lenis body{height:auto}
 .metrics-section{background:#050807;padding-block:0 clamp(2.5rem,5vw,4rem)}
 .metrics-section .metrics-bar{margin-top:0}
 .hero2{padding-block:clamp(1rem,3vw,2rem) clamp(2rem,4vw,3rem)}
-.hero2-word{font-size:clamp(3rem,min(12.5vw,18vh),10rem)}
-.hero2-photo{width:min(320px,64vw,32vh);margin-top:clamp(-5.5rem,-7vw,-3rem)}
+.hero2-photo{width:min(320px,64vw,32vh);margin-top:clamp(.75rem,2vw,1.25rem)}
 .hero2-select{position:absolute;left:50%;top:58%;width:min(620px,94%);max-width:none;margin:0;transform:translateX(-50%);visibility:hidden;pointer-events:none}
 .hero2-select.static{position:relative;left:auto;top:auto;width:auto;max-width:620px;margin:-2rem auto 0;transform:none;visibility:visible;opacity:1}
 .hero2-cols{margin-top:clamp(1.5rem,4vw,2.5rem)}
 .hero2 :focus-visible{outline-color:#a3e635}
 .nav-menu{max-height:calc(100dvh - 72px);overflow-y:auto}
-.highlight-link{min-height:44px}
 .back-to-top{right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))}
 .dialog-head{flex-wrap:wrap}
 @media(max-width:760px){
- .hero2-word{font-size:clamp(2.4rem,13vw,4.2rem)}
- .hero2-photo{width:min(240px,62vw,28vh);margin-top:-2.4rem}
+ .hero2-photo{width:min(240px,62vw,28vh);margin-top:.75rem}
  .hero2-select{top:56%}
  .hero2-select.static{margin-top:-1.25rem}
  .hero2-tagline{font-size:1.9rem}
@@ -1712,27 +1603,21 @@ html.lenis,html.lenis body{height:auto}
  .form-field input,.form-field textarea{font-size:16px}
  .btn{white-space:normal;text-align:center}
  .hero-actions .btn{flex:1 1 140px}
- .fc1{top:12%}.fc2{top:34%}
 }
 @media(prefers-reduced-motion:reduce){.hero2-select{visibility:visible}}
 
 /* --- 2026-12-26 batch: name-first hero, case studies, PDF resume --- */
-/* Name + role are the H1 and the most prominent hero text; PORTFOLIO is
-   demoted to a smaller, faded background word behind the portrait.
-   Glow, Figma cursors and the GSAP zoom stage are unchanged. */
+/* Name + role are the H1 and the most prominent hero text (the old
+   decorative PORTFOLIO word is removed). Glow, Figma cursors (desktop
+   only) and the GSAP zoom stage are unchanged. */
 .hero2-heading{margin:.35rem 0 0;line-height:1.04}
 .hero2-name{display:block;font-family:var(--font-heading);font-weight:800;letter-spacing:-.02em;font-size:clamp(2.7rem,min(8.5vw,13vh),6.2rem);color:#f5f5f7}
 .hero2-role{display:block;margin-top:.55rem;font-family:var(--font-heading);font-weight:700;font-size:clamp(1.05rem,2.6vw,1.65rem);color:#a3e635}
-.hero2-word{font-size:clamp(1.9rem,min(7vw,10vh),5.2rem);opacity:.5;margin-top:.4rem}
-.hero2-photo{margin-top:clamp(-3.4rem,-4.5vw,-1.6rem)}
 .hero-actions .btn svg{width:18px;height:18px;flex:none}
 .hero2-preview{display:inline-block;min-height:44px;line-height:44px}
 @media(max-width:760px){
  .hero2-name{font-size:clamp(2.35rem,11.5vw,3.4rem)}
  .hero2-role{font-size:1.02rem;padding-inline:.5rem}
- .hero2-word{font-size:clamp(1.7rem,9vw,2.6rem)}
- .hero2-photo{margin-top:-1.5rem}
- .fc1{top:26%}.fc2{top:42%}
 }
 /* Project illustration note + case study */
 .project-image-note{position:absolute;left:.6rem;bottom:.6rem;z-index:1;padding:.18rem .55rem;border-radius:var(--radius-full);background:rgba(8,9,12,.85);border:1px solid var(--border-color);font-family:var(--font-mono);font-size:.68rem;color:var(--text-secondary)}
@@ -1747,4 +1632,3 @@ html.lenis,html.lenis body{height:auto}
 .resume-pdf{width:min(680px,100%);height:min(72vh,760px);border:1px solid var(--border-color);border-radius:var(--radius-sm);background:#fff}
 .resume-fallback{font-size:.88rem;color:var(--text-secondary)}
 .resume-fallback a,.resume-pdf a{color:var(--highlight-gold);text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.hero2-word{opacity:.5}}

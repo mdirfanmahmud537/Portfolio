@@ -1,6 +1,6 @@
 /* Hero v2 — GSAP ScrollTrigger + Lenis (vendored, CSP 'self').
    Transform/opacity only. Reduced-motion / no-GSAP: static hero.
-   Bug-fix round: pin only the visual stage (status/word/photo), never the
+   Bug-fix round: pin only the visual stage (status/photo), never the
    whole tall hero; Lenis only on fine-pointer desktop so touch scrolling,
    dialogs and the mobile menu keep native behaviour. */
 (function () {
@@ -48,10 +48,6 @@
 
   gsap.from('.hero2-heading > *', {
     y: 34, autoAlpha: 0, duration: 0.85, ease: 'power3.out', stagger: 0.12,
-    clearProps: 'transform,opacity,visibility'
-  });
-  gsap.from('.hero2-word .hw', {
-    yPercent: 60, autoAlpha: 0, duration: 0.9, ease: 'power4.out', stagger: 0.07, delay: 0.1,
     clearProps: 'transform,opacity,visibility'
   });
   gsap.from('.hero2-photo', {

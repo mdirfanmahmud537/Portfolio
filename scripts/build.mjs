@@ -12,7 +12,7 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-const copy = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_headers', 'cv.png', 'css', 'js', 'assets'];
+const copy = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_headers', 'css', 'js', 'assets'];
 for (const item of copy) {
   const src = join(root, item);
   if (existsSync(src)) cpSync(src, join(dist, item), { recursive: true });

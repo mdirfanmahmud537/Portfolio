@@ -4,9 +4,9 @@
  * UPDATE-ON-BUILD RULE: whenever anything new is built, shipped, renamed or
  * materially changed, update this file in the same round of work — add/edit
  * the project entry (title, badge, description, techStack, features, image,
- * githubUrl, liveUrl), refresh skills/stats/highlights, and verify every
+ * githubUrl, liveUrl), refresh skills/stats, and verify every
  * link live before pushing. Never leave a stale name, number or dead link.
- * Personal info, projects, skills, experience, education and highlights all
+ * Personal info, projects, skills, experience and education all
  * render from here; index.html only holds static hero/about/contact copy.
  */
 window.PORTFOLIO_DATA = {
@@ -53,7 +53,15 @@ window.PORTFOLIO_DATA = {
     // Preferred: provider 'worker' posts to same-origin /api/contact
     // (src/worker.js: server validation + Turnstile + rate limit; the
     // Web3Forms access key then stays a Worker secret, never in this file).
-    // Set turnstileSiteKey (public) after creating a Turnstile widget.
+    // /api/contact exists only on the Cloudflare Workers host. On GitHub
+    // Pages (github.io) there is no delivery endpoint, so the form shows
+    // a clear "not yet activated" notice with Message on LinkedIn /
+    // Message on WhatsApp fallback buttons and sends nothing.
+    // TODO(owner): please create a Cloudflare Turnstile widget for the
+    // Workers hostname and provide the public Site Key to fill in below.
+    // turnstileSiteKey stays '' (placeholder) until you provide it; the
+    // Turnstile Secret Key must never go in this file -- it is set only
+    // with `wrangler secret put` (see CLOUDFLARE_DEPLOY.md).
     provider: 'worker',
     endpoint: '',
     accessKey: '',
@@ -64,7 +72,7 @@ window.PORTFOLIO_DATA = {
     { value: '3.50', label: 'DIU CGPA (5th Sem)' },
     { value: '4,252', label: 'Snake Mania Checklist Species' },
     { value: '326', label: 'Fully Profiled Species' },
-    { value: 'C Banking', label: 'Deposits · Transfers · Role Auth' }
+    { value: '2', label: 'Live Projects' }
   ],
 
   skills: [
@@ -147,12 +155,12 @@ window.PORTFOLIO_DATA = {
       category: 'web',
       badge: 'Live Product · Featured',
       description:
-        'A live, offline-ready snake encyclopedia covering all 4,252 checklist species (33 families, 551 genera), with 326 fully profiled species, source-labelled venom data and native localization in 22 languages.',
+        'Live, offline-ready encyclopedia of 4,252 snake species — 326 fully profiled.',
       techStack: ['JavaScript', 'HTML5', 'CSS3', 'Supabase', 'PostgreSQL', 'Leaflet.js', 'PWA'],
       features: [
-        '4,252 checklist species; 326 fully profiled (18 families, 107 genera) with taxonomy and habitat explorers',
-        'Venom status for every species: 1,810 venomous & mildly venomous, 2,143 non-venomous, 299 not yet verified — unknowns shown honestly',
-        '3,223 checklist species with a verified photo; Leaflet world atlas, quiz, comparison tool and 22-language i18n'
+        'Source-labelled venom status; 299 unknown shown honestly',
+        '3,223 species with a verified photo',
+        'Leaflet atlas, quiz, compare tool, 22-language i18n'
       ],
       image: {
         avif: 'assets/images/snake-menia-640.avif',
@@ -168,9 +176,9 @@ window.PORTFOLIO_DATA = {
       // of the live site; refresh it if the homepage has changed.
       imageKind: 'screenshot',
       caseStudy: {
-        problem: 'Bring every checklist snake species into one live, offline-ready encyclopedia, without hiding what is not yet verified.',
+        problem: 'Bring every checklist snake species (4,252 species, 33 families, 551 genera; 326 fully profiled across 18 families and 107 genera) into one live, offline-ready encyclopedia, without hiding what is not yet verified.',
         role: 'Built and maintain the product end to end: data model on Supabase/PostgreSQL, frontend, atlas, quiz and 22-language localization.',
-        challenge: 'Labelling venom status for all 4,252 species from sources while keeping the 299 not-yet-verified species visibly unknown, and keeping the site usable offline as a PWA.',
+        challenge: 'Labelling venom status for all 4,252 species from sources (1,810 venomous & mildly venomous, 2,143 non-venomous) while keeping the 299 not-yet-verified species visibly unknown, and keeping the site usable offline as a PWA.',
         result: 'Live at snake-menia.pages.dev with 326 fully profiled species, 3,223 species with a verified photo, a Leaflet world atlas, comparison tool and quiz.'
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/Snake-Mania',
@@ -183,12 +191,12 @@ window.PORTFOLIO_DATA = {
       category: 'web',
       badge: 'Full-Stack · Live Demo',
       description:
-        'An open-source infrastructure monitoring and intelligent incident management platform: website/API/TCP/DNS checks, a Python host agent, live WebSocket dashboard, incidents, alerts and public status pages. Live demo deployed (Cloudflare Pages + Render + Neon, free tier) — the free-tier backend may take ~1 min to wake.',
+        'Monitoring & incident platform for websites, APIs, TCP and DNS — live demo.',
       techStack: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'WebSocket', 'Docker'],
       features: [
-        'Scheduled monitoring with SSRF-safe checks, deduplicated incidents and alert rules with cooldowns',
-        'JWT auth with owner/admin/engineer/viewer RBAC, workspace isolation and audit logs on every write',
-        'Statistical anomaly detection that reports insufficient data honestly instead of guessing; English + Bengali UI'
+        'SSRF-safe checks, deduplicated incidents, alert cooldowns',
+        'JWT + RBAC, workspace isolation, audit logs',
+        'Live demo; free-tier backend may take ~1 min to wake'
       ],
       image: {
         webp: 'assets/images/sentinelops-640.webp',
@@ -215,12 +223,12 @@ window.PORTFOLIO_DATA = {
       category: 'systems',
       badge: 'SE 133 Capstone',
       description:
-        'Software Development Capstone Project at Daffodil International University. A modular C console application implementing SRS requirements FR1–FR24 and NFR1–NFR6.',
+        'DIU SE 133 capstone: modular C console banking app (SRS FR1–FR24, NFR1–NFR6).',
       techStack: ['C Language', 'File I/O', 'Structs', 'Multi-Role Auth', 'Audit Log'],
       features: [
-        'Role-based authentication for Admin, Staff, and Customer sessions',
-        'Deposits, withdrawals, transfers, sorted reports, and low-balance alerts',
-        'Pipe-delimited text file persistence with automated backup and restore'
+        'Admin, Staff & Customer role-based auth',
+        'Deposits, withdrawals, transfers, reports',
+        'File persistence with backup & restore'
       ],
       image: {
         webp: 'assets/images/banking-cli-640.webp',
@@ -247,12 +255,12 @@ window.PORTFOLIO_DATA = {
       category: 'academic',
       badge: 'DIU Repository',
       description:
-        'Semester-organized undergraduate Software Engineering repository at DIU documenting foundational C programming labs, number theory algorithms, and ongoing OOP coursework.',
+        'Semester-organized DIU coursework: C labs, algorithms and Java OOP (learning).',
       techStack: ['C Language', 'Algorithms', 'Problem Solving', 'Java (learning)'],
       features: [
-        'Semester-01 C implementations: Prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd\'s Triangle',
-        'Palindrome & Perfect Number algorithms, digit sum, and BMI classification',
-        'Clean semester-wise folder structure for university lab tasks'
+        'Semester-01 C: primes, Armstrong, GCD/LCM, Fibonacci',
+        "Floyd's Triangle, palindrome & perfect numbers",
+        'Clean semester-wise folder structure'
       ],
       image: {
         webp: 'assets/images/academic-work-640.webp',
@@ -267,7 +275,7 @@ window.PORTFOLIO_DATA = {
         problem: 'Keep undergraduate coursework findable and reviewable semester by semester instead of scattered lab files.',
         role: 'Author and maintain the repository: C lab implementations, algorithm exercises and ongoing OOP coursework notes.',
         challenge: 'A clean semester-wise structure that still shows the progression from C fundamentals to data structures and Java OOP (currently learning).',
-        result: 'Semester-01 C implementations published (prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd\'s Triangle, palindrome and perfect-number algorithms), with later semesters added as coursework progresses.'
+        result: 'Semester-01 C implementations published (prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd\'s Triangle, palindrome and perfect-number algorithms, digit sum, BMI classification), with later semesters added as coursework progresses.'
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/Academic_Work',
       liveUrl: 'https://github.com/mdirfanmahmud537/Academic_Work/tree/main/Semester-01',
@@ -313,59 +321,6 @@ window.PORTFOLIO_DATA = {
       institution: 'Safiuddin Sarker Academy & College',
       details:
         'Result: GPA 5.00 (All). Built core quantitative, scientific, and analytical foundations.'
-    }
-  ],
-
-  highlights: [
-    {
-      badge: 'Live Product',
-      title: 'Snake Mania',
-      issuer: 'Live at snake-menia.pages.dev',
-      description:
-        'Built and maintain an offline-capable snake encyclopedia with source-labelled venom data, Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.',
-      meta: 'JavaScript · Supabase · PWA',
-      url: 'https://snake-menia.pages.dev',
-      linkLabel: 'Open Live Site'
-    },
-    {
-      badge: 'Live Demo',
-      title: 'SentinelOps Monitoring Platform',
-      issuer: 'Live Demo · sentinelops-e4b.pages.dev',
-      description:
-        'React + TypeScript dashboard with a Python/FastAPI backend and PostgreSQL: monitoring, incidents, alerts, RBAC and audit logs. Live demo on Cloudflare Pages + Render + Neon (free tier; backend may take ~1 min to wake).',
-      meta: 'React · TypeScript · FastAPI',
-      url: 'https://sentinelops-e4b.pages.dev',
-      linkLabel: 'Open Live Demo'
-    },
-    {
-      badge: 'Perfect GPA 5.00',
-      title: 'HSC & SSC Academic Distinction',
-      issuer: 'BAF Shaheen College & Safiuddin Sarker Academy',
-      description:
-        'Achieved GPA 5.00 (All) in Science across both Secondary (2022) and Higher Secondary (2024) board examinations.',
-      meta: '2020 – 2024 · Science',
-      url: null,
-      linkLabel: null
-    },
-    {
-      badge: 'SE 133 Capstone',
-      title: 'Banking Transaction System in C',
-      issuer: 'Daffodil International University',
-      description:
-        'Engineered a console banking system with multi-role auth, deposits, withdrawals, transfers, persistent file storage, audit trails, and backup/restore.',
-      meta: 'C · Multi-Role Auth',
-      url: 'https://github.com/mdirfanmahmud537/Capstone-Project',
-      linkLabel: 'View Repository'
-    },
-    {
-      badge: 'CGPA 3.50',
-      title: 'Undergraduate Software Engineering Standing',
-      issuer: 'Daffodil International University (5th Semester)',
-      description:
-        'Maintaining a 3.50 CGPA in Software Engineering while actively building practical systems and web applications.',
-      meta: 'B.Sc. Software Engineering',
-      url: 'https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/',
-      linkLabel: 'LinkedIn Profile'
     }
   ]
 };

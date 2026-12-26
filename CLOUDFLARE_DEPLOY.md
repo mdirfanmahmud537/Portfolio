@@ -13,7 +13,7 @@ No database. Static files plus a small contact Worker (src/worker.js). Free plan
    ```
    (It first prerenders the data-driven sections into `index.html`
    via `scripts/prerender.mjs`, then copies `assets/` (including
-   `assets/cv.pdf`) and `cv.png` from the repo and minifies CSS/JS/HTML.
+   `assets/cv.pdf`) from the repo and minifies CSS/JS/HTML.
    If it warns "skip (missing): assets", you are not in the full repo folder.)
 2. Log in to Cloudflare (opens browser, first time only):
    ```
@@ -49,24 +49,44 @@ server-side, verifies Cloudflare Turnstile, rate-limits per IP, and forwards
 to Web3Forms with the access key kept as a Worker secret. Until activated it
 returns 503 and the page falls back to LinkedIn / WhatsApp.
 
+Owner action needed: only you can create the Turnstile widget and the
+Web3Forms key. Until then `turnstileSiteKey` in `js/portfolio-data.js`
+stays `''` (placeholder — do not invent a value) and the form falls back
+to LinkedIn / WhatsApp. Please provide only the public Turnstile
+**Site Key** for `js/portfolio-data.js`; never paste the Secret Key or
+the Web3Forms access key into chat, code, or docs.
+
 1. Cloudflare dashboard → Turnstile → Add widget. Hostname:
-   `portfolio.mdirfanmahmud537.workers.dev`. Copy the **Site Key** (public)
-   and **Secret Key**.
+   `portfolio.mdirfanmahmud537.workers.dev` (add your custom domain too,
+   if you attach one). Copy the **Site Key** (public) and keep the
+   **Secret Key** for step 3.
 2. Get a Web3Forms access key at https://web3forms.com (sent to your email).
-3. Set the secrets (never commit them):
+3. Set the secrets from the repo folder. Each command prompts you to
+   paste the value; it is stored by Cloudflare only — never commit it,
+   never put it in `wrangler.jsonc` or `js/portfolio-data.js`:
    ```
    npx wrangler secret put TURNSTILE_SECRET_KEY
    npx wrangler secret put WEB3FORMS_ACCESS_KEY
+   npx wrangler secret list
    ```
-4. In `js/portfolio-data.js` set `provider: 'worker'` and
-   `turnstileSiteKey: '<site key>'`, bump the `?v=` query in index.html,
-   rebuild and redeploy.
-5. Optional hard rate limit: dashboard → your zone/Worker → Security →
+   `secret list` shows names only; expect both names above.
+4. In `js/portfolio-data.js` keep `provider: 'worker'`, `endpoint: ''`
+   and `accessKey: ''`, and set `turnstileSiteKey: '<public site key>'`
+   (the Site Key is public by design). Bump the `?v=` query in
+   index.html, rebuild (`node scripts/build.mjs`) and redeploy
+   (`npx wrangler deploy`).
+5. Test on the Workers URL: the Turnstile widget appears, a real
+   submission shows success only after delivery, and
+   `curl -s -X POST https://portfolio.mdirfanmahmud537.workers.dev/api/contact -H 'Content-Type: application/json' -d '{}'`
+   returns a 400 validation error (not 503) once both secrets are set.
+6. Optional hard rate limit: dashboard → your zone/Worker → Security →
    WAF → Rate limiting rule on `/api/contact` (e.g. 5 requests / hour / IP).
    The Worker's built-in Cache-API limit is approximate (per colo).
 
-Note: `/api/contact` only exists on the Workers domain. On GitHub Pages the
-form cannot deliver and shows the LinkedIn / WhatsApp fallback.
+Note: `/api/contact` only exists on the Workers domain. On GitHub Pages
+(github.io) the form cannot deliver, so it shows a clear
+"not yet activated on this host" notice with Message on LinkedIn /
+Message on WhatsApp fallback buttons, and sends nothing.
 
 ## Security headers check (after deploy)
 ```

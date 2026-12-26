@@ -30,7 +30,17 @@ All asset paths in `index.html`, `css/style.css`, and `js/portfolio-data.js` are
 
 The contact form in `js/main.js` validates inputs, checks a hidden honeypot field, enforces a cooldown, and **only shows a success message when the configured service accepts the submission**.
 
-Choose either free static-site provider below:
+**On GitHub Pages (github.io) the form cannot deliver mail:** the preferred
+`worker` provider posts to same-origin `/api/contact`, which exists only on
+the Cloudflare Workers host (see [CLOUDFLARE_DEPLOY.md](CLOUDFLARE_DEPLOY.md)).
+So on github.io the form immediately shows a clear notice that direct
+delivery is not yet activated on this host, with **Message on LinkedIn** and
+**Message on WhatsApp** buttons (the Direct Channels cards beside the form
+link to the same places), and submitting sends nothing — no fake success.
+`turnstileSiteKey` in `js/portfolio-data.js` stays `''` until the owner
+creates a Turnstile widget and provides the public Site Key.
+
+To activate delivery on GitHub Pages itself instead, choose either free static-site provider below:
 
 ### Option A: Web3Forms (Recommended — Free Tier)
 
@@ -40,7 +50,8 @@ Choose either free static-site provider below:
    contactService: {
      provider: 'web3forms',
      endpoint: 'https://api.web3forms.com/submit',
-     accessKey: 'YOUR_PUBLIC_ACCESS_KEY_HERE'
+     accessKey: 'YOUR_PUBLIC_ACCESS_KEY_HERE',
+     turnstileSiteKey: ''
    }
    ```
    *(Note: Web3Forms Access Keys are public identifiers designed for client-side HTML/JS forms, not secret tokens.)*
@@ -54,11 +65,12 @@ Choose either free static-site provider below:
    contactService: {
      provider: 'formspree',
      endpoint: 'https://formspree.io/f/YOUR_FORM_ID',
-     accessKey: ''
+     accessKey: '',
+     turnstileSiteKey: ''
    }
    ```
 
-Until one of these is configured, submitting the form displays an honest status notice with **Message on LinkedIn** and **Message on WhatsApp** fallback buttons (no fake success).
+Until one of these (or the Cloudflare Worker) is configured, the form displays an honest status notice up front and on submit, with **Message on LinkedIn** and **Message on WhatsApp** fallback buttons (no fake success).
 
 ---
 
@@ -72,4 +84,4 @@ uncompressed). It intentionally contains no phone, email or street address.
    `node scripts/generate-cv.mjs`.
 2. `profile.resumePath` in `js/portfolio-data.js` and the resume links in
    `index.html` already point to `assets/cv.pdf`; keep them in sync if the
-   path ever changes. The old `cv.png` stays in the repo untouched.
+   path ever changes. `assets/cv.pdf` is the only resume file.

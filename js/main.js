@@ -172,7 +172,7 @@
       body.appendChild(el('p', 'project-desc', project.description));
 
       const featuresList = el('ul', 'project-features');
-      project.features.forEach((feat) => {
+      project.features.slice(0, 3).forEach((feat) => {
         featuresList.appendChild(el('li', '', feat));
       });
       body.appendChild(featuresList);
@@ -246,33 +246,6 @@
     }
   }
 
-  function renderHighlights() {
-    const grid = document.getElementById('highlights-grid');
-    if (!grid) return;
-    const frag = document.createDocumentFragment();
-
-    data.highlights.forEach((item) => {
-      const card = el('article', 'highlight-card reveal');
-      card.appendChild(el('span', 'highlight-badge', item.badge));
-      card.appendChild(el('h3', '', item.title));
-      card.appendChild(el('span', 'highlight-issuer', item.issuer));
-      card.appendChild(el('p', '', item.description));
-
-      const footer = el('div', 'highlight-footer');
-      footer.appendChild(el('span', 'highlight-meta', item.meta));
-
-      if (item.url) {
-        footer.appendChild(
-          labelledLink('highlight-link', item.url, item.linkLabel || 'View', 'external', false)
-        );
-      }
-
-      card.appendChild(footer);
-      frag.appendChild(card);
-    });
-
-    grid.replaceChildren(frag);
-  }
 
   // Keep hero metrics in sync with the single source of truth (static HTML is the no-JS fallback).
   document.querySelectorAll('.metrics-bar .metric-item').forEach((item, i) => {
@@ -290,7 +263,6 @@
   renderSkills();
   renderProjects();
   renderTimeline();
-  renderHighlights();
 
   // --- 2. Footer Year ---
   const yearEl = document.getElementById('current-year');
@@ -479,10 +451,32 @@
   const FIELD_LIMITS = { name: 100, email: 254, subject: 150, message: 5000 };
   let turnstileToken = '';
 
-  function initTurnstile() {
+  // Single place that decides whether this host can deliver form mail.
+  // Provider 'worker' delivers only via same-origin /api/contact on the
+  // Cloudflare Workers host; on GitHub Pages (github.io) and any other
+  // static host there is no endpoint, so the LinkedIn / WhatsApp
+  // fallback is shown instead and nothing is submitted.
+  function resolveContact() {
     const cfg = data.contactService || {};
+    const onWorkerHost = /(^|\.)workers\.dev$/.test(window.location.hostname);
+    const endpoint = cfg.provider === 'worker'
+      ? (onWorkerHost ? '/api/contact' : '')
+      : (typeof cfg.endpoint === 'string' ? cfg.endpoint.trim() : '');
+    const hasEndpoint =
+      endpoint === '/api/contact' ||
+      endpoint === 'https://api.web3forms.com/submit' ||
+      /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
+    const needsKey = cfg.provider === 'web3forms';
+    const hasKey = !needsKey || (typeof cfg.accessKey === 'string' && cfg.accessKey.trim().length > 8);
+    return { cfg, endpoint, canDeliver: hasEndpoint && hasKey };
+  }
+
+  function initTurnstile() {
+    const { cfg, canDeliver } = resolveContact();
     const container = document.getElementById('turnstile-container');
-    if (!container || !cfg.turnstileSiteKey) return;
+    // No widget where delivery is impossible (e.g. github.io fallback),
+    // and none while turnstileSiteKey is still the '' placeholder.
+    if (!container || !cfg.turnstileSiteKey || !canDeliver) return;
     container.hidden = false;
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -550,6 +544,13 @@
   }
 
   if (contactForm) {
+    if (!resolveContact().canDeliver) {
+      showFormStatus(
+        'info',
+        'Direct form delivery is not yet activated on this host, so messages typed here are not submitted automatically. Please reach me on LinkedIn or WhatsApp instead:',
+        true
+      );
+    }
     const nameInput = document.getElementById('contact-name');
     const emailInput = document.getElementById('contact-email');
     const subjectInput = document.getElementById('contact-subject');
@@ -623,30 +624,21 @@
         return;
       }
 
-      const cfg = data.contactService || {};
-      // Only same-origin Worker endpoint or the two known form providers.
-      const onWorkerHost = /(^|\.)workers\.dev$/.test(window.location.hostname);
-      const endpoint = cfg.provider === 'worker'
-        ? (onWorkerHost ? '/api/contact' : '')
-        : (typeof cfg.endpoint === 'string' ? cfg.endpoint.trim() : '');
-      const hasEndpoint =
-        endpoint === '/api/contact' ||
-        endpoint === 'https://api.web3forms.com/submit' ||
-        /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint);
-      const needsKey = cfg.provider === 'web3forms';
-      const hasKey = !needsKey || (typeof cfg.accessKey === 'string' && cfg.accessKey.trim().length > 8);
+      const { cfg, endpoint, canDeliver } = resolveContact();
 
-      if (cfg.turnstileSiteKey && !turnstileToken) {
-        showFormStatus('error', 'Please complete the human verification check, then send again.');
-        return;
-      }
-
-      if (!hasEndpoint || !hasKey) {
+      // Fallback first: on github.io (no endpoint) visitors always get
+      // the LinkedIn / WhatsApp actions, never a Turnstile dead end.
+      if (!canDeliver) {
         showFormStatus(
           'info',
           'Direct form delivery is not yet activated. Your message was not submitted automatically—please reach me on LinkedIn or WhatsApp below.',
           true
         );
+        return;
+      }
+
+      if (cfg.turnstileSiteKey && !turnstileToken) {
+        showFormStatus('error', 'Please complete the human verification check, then send again.');
         return;
       }
 

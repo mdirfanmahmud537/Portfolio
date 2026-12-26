@@ -42,7 +42,7 @@
 
   <script>document.documentElement.classList.add("js")</script>
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261226-6">
+  <link rel="stylesheet" href="css/style.css?v=20261226-7">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -121,7 +121,6 @@
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#timeline" class="nav-link">Experience</a></li>
-          <li><a href="#highlights" class="nav-link">Highlights</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -152,7 +151,6 @@
         <div class="hero2-stage" id="hero-stage">
           <div class="status-pill hero2-status"><span class="status-dot" aria-hidden="true"></span><span>Open to Internships &amp; Collaborations</span></div>
           <h1 class="hero2-heading" id="hero-heading"><span class="hero2-name">Md Irfan Mahmud</span><span class="hero2-role">Software Developer &amp; Software Engineering Student</span></h1>
-          <p class="hero2-word" aria-hidden="true"><span class="hw solid">P</span><span class="hw outline">O</span><span class="hw outline">R</span><span class="hw outline">T</span><span class="hw outline">F</span><span class="hw outline">O</span><span class="hw outline">L</span><span class="hw outline">I</span><span class="hw solid">O</span></p>
           <div class="hero2-photo" aria-hidden="false">
             <picture>
               <source type="image/avif" srcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w" sizes="(max-width: 900px) min(64vw, 260px), 320px">
@@ -185,7 +183,7 @@
         </div>
       </div>
     </section>
-    <section class="metrics-section" aria-label="Verified academic and project highlights">
+    <section class="metrics-section" aria-label="Verified academic and project metrics">
       <div class="container">
         <div class="metrics-bar">
           <!-- prerender:metrics:start -->
@@ -202,8 +200,8 @@
             <span class="metric-label">Fully Profiled Species</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">C Banking</span>
-            <span class="metric-label">Deposits · Transfers · Role Auth</span>
+            <span class="metric-value">2</span>
+            <span class="metric-label">Live Projects</span>
           </div>
           <!-- prerender:metrics:end -->
         </div>
@@ -422,18 +420,18 @@
             <div class="project-body">
               <span class="project-badge">Live Product · Featured</span>
               <h3>Snake Mania — Interactive Snake Encyclopedia</h3>
-              <p class="project-desc">A live, offline-ready snake encyclopedia covering all 4,252 checklist species (33 families, 551 genera), with 326 fully profiled species, source-labelled venom data and native localization in 22 languages.</p>
+              <p class="project-desc">Live, offline-ready encyclopedia of 4,252 snake species — 326 fully profiled.</p>
               <ul class="project-features">
-                <li>4,252 checklist species; 326 fully profiled (18 families, 107 genera) with taxonomy and habitat explorers</li>
-                <li>Venom status for every species: 1,810 venomous &amp; mildly venomous, 2,143 non-venomous, 299 not yet verified — unknowns shown honestly</li>
-                <li>3,223 checklist species with a verified photo; Leaflet world atlas, quiz, comparison tool and 22-language i18n</li>
+                <li>Source-labelled venom status; 299 unknown shown honestly</li>
+                <li>3,223 species with a verified photo</li>
+                <li>Leaflet atlas, quiz, compare tool, 22-language i18n</li>
               </ul>
               <details class="case-study">
                 <summary>Case study</summary>
                 <dl class="case-study-list">
-                  <dt>Problem</dt><dd>Bring every checklist snake species into one live, offline-ready encyclopedia, without hiding what is not yet verified.</dd>
+                  <dt>Problem</dt><dd>Bring every checklist snake species (4,252 species, 33 families, 551 genera; 326 fully profiled across 18 families and 107 genera) into one live, offline-ready encyclopedia, without hiding what is not yet verified.</dd>
                   <dt>My role</dt><dd>Built and maintain the product end to end: data model on Supabase/PostgreSQL, frontend, atlas, quiz and 22-language localization.</dd>
-                  <dt>Challenge</dt><dd>Labelling venom status for all 4,252 species from sources while keeping the 299 not-yet-verified species visibly unknown, and keeping the site usable offline as a PWA.</dd>
+                  <dt>Challenge</dt><dd>Labelling venom status for all 4,252 species from sources (1,810 venomous &amp; mildly venomous, 2,143 non-venomous) while keeping the 299 not-yet-verified species visibly unknown, and keeping the site usable offline as a PWA.</dd>
                   <dt>Result</dt><dd>Live at snake-menia.pages.dev with 326 fully profiled species, 3,223 species with a verified photo, a Leaflet world atlas, comparison tool and quiz.</dd>
                 </dl>
               </details>
@@ -450,11 +448,11 @@
             <div class="project-body">
               <span class="project-badge">Full-Stack · Live Demo</span>
               <h3>SentinelOps — Infrastructure Monitoring &amp; Incident Management</h3>
-              <p class="project-desc">An open-source infrastructure monitoring and intelligent incident management platform: website/API/TCP/DNS checks, a Python host agent, live WebSocket dashboard, incidents, alerts and public status pages. Live demo deployed (Cloudflare Pages + Render + Neon, free tier) — the free-tier backend may take ~1 min to wake.</p>
+              <p class="project-desc">Monitoring &amp; incident platform for websites, APIs, TCP and DNS — live demo.</p>
               <ul class="project-features">
-                <li>Scheduled monitoring with SSRF-safe checks, deduplicated incidents and alert rules with cooldowns</li>
-                <li>JWT auth with owner/admin/engineer/viewer RBAC, workspace isolation and audit logs on every write</li>
-                <li>Statistical anomaly detection that reports insufficient data honestly instead of guessing; English + Bengali UI</li>
+                <li>SSRF-safe checks, deduplicated incidents, alert cooldowns</li>
+                <li>JWT + RBAC, workspace isolation, audit logs</li>
+                <li>Live demo; free-tier backend may take ~1 min to wake</li>
               </ul>
               <details class="case-study">
                 <summary>Case study</summary>
@@ -478,11 +476,11 @@
             <div class="project-body">
               <span class="project-badge">SE 133 Capstone</span>
               <h3>Banking Transaction Management System</h3>
-              <p class="project-desc">Software Development Capstone Project at Daffodil International University. A modular C console application implementing SRS requirements FR1–FR24 and NFR1–NFR6.</p>
+              <p class="project-desc">DIU SE 133 capstone: modular C console banking app (SRS FR1–FR24, NFR1–NFR6).</p>
               <ul class="project-features">
-                <li>Role-based authentication for Admin, Staff, and Customer sessions</li>
-                <li>Deposits, withdrawals, transfers, sorted reports, and low-balance alerts</li>
-                <li>Pipe-delimited text file persistence with automated backup and restore</li>
+                <li>Admin, Staff &amp; Customer role-based auth</li>
+                <li>Deposits, withdrawals, transfers, reports</li>
+                <li>File persistence with backup &amp; restore</li>
               </ul>
               <details class="case-study">
                 <summary>Case study</summary>
@@ -506,11 +504,11 @@
             <div class="project-body">
               <span class="project-badge">DIU Repository</span>
               <h3>Academic Coursework &amp; Algorithmic Problem Solving</h3>
-              <p class="project-desc">Semester-organized undergraduate Software Engineering repository at DIU documenting foundational C programming labs, number theory algorithms, and ongoing OOP coursework.</p>
+              <p class="project-desc">Semester-organized DIU coursework: C labs, algorithms and Java OOP (learning).</p>
               <ul class="project-features">
-                <li>Semester-01 C implementations: Prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd's Triangle</li>
-                <li>Palindrome &amp; Perfect Number algorithms, digit sum, and BMI classification</li>
-                <li>Clean semester-wise folder structure for university lab tasks</li>
+                <li>Semester-01 C: primes, Armstrong, GCD/LCM, Fibonacci</li>
+                <li>Floyd's Triangle, palindrome &amp; perfect numbers</li>
+                <li>Clean semester-wise folder structure</li>
               </ul>
               <details class="case-study">
                 <summary>Case study</summary>
@@ -518,7 +516,7 @@
                   <dt>Problem</dt><dd>Keep undergraduate coursework findable and reviewable semester by semester instead of scattered lab files.</dd>
                   <dt>My role</dt><dd>Author and maintain the repository: C lab implementations, algorithm exercises and ongoing OOP coursework notes.</dd>
                   <dt>Challenge</dt><dd>A clean semester-wise structure that still shows the progression from C fundamentals to data structures and Java OOP (currently learning).</dd>
-                  <dt>Result</dt><dd>Semester-01 C implementations published (prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd's Triangle, palindrome and perfect-number algorithms), with later semesters added as coursework progresses.</dd>
+                  <dt>Result</dt><dd>Semester-01 C implementations published (prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd's Triangle, palindrome and perfect-number algorithms, digit sum, BMI classification), with later semesters added as coursework progresses.</dd>
                 </dl>
               </details>
               <div class="tech-tags"><span class="tech-tag">C Language</span><span class="tech-tag">Algorithms</span><span class="tech-tag">Problem Solving</span><span class="tech-tag">Java (learning)</span></div>
@@ -600,96 +598,8 @@
       </div>
     </section>
 
-    <!-- HIGHLIGHTS & GITHUB SECTION -->
-    <section class="section section-alt" id="highlights" aria-labelledby="highlights-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Verified Milestones</span>
-          <h2 class="section-title" id="highlights-heading">Academic &amp; Engineering <span class="accent-word">Highlights</span></h2>
-          <p class="section-lead">
-            Documented academic distinctions, capstone milestones, and open-source repositories.
-          </p>
-        </div>
-
-        <div class="highlights-grid" id="highlights-grid">
-          <!-- prerender:highlights:start -->
-          <article class="highlight-card reveal">
-            <span class="highlight-badge">Live Product</span>
-            <h3>Snake Mania</h3>
-            <span class="highlight-issuer">Live at snake-menia.pages.dev</span>
-            <p>Built and maintain an offline-capable snake encyclopedia with source-labelled venom data, Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.</p>
-            <div class="highlight-footer">
-              <span class="highlight-meta">JavaScript · Supabase · PWA</span>
-              <a class="highlight-link" href="https://snake-menia.pages.dev" target="_blank" rel="noopener noreferrer"><span>Open Live Site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-            </div>
-          </article>
-          <article class="highlight-card reveal">
-            <span class="highlight-badge">Live Demo</span>
-            <h3>SentinelOps Monitoring Platform</h3>
-            <span class="highlight-issuer">Live Demo · sentinelops-e4b.pages.dev</span>
-            <p>React + TypeScript dashboard with a Python/FastAPI backend and PostgreSQL: monitoring, incidents, alerts, RBAC and audit logs. Live demo on Cloudflare Pages + Render + Neon (free tier; backend may take ~1 min to wake).</p>
-            <div class="highlight-footer">
-              <span class="highlight-meta">React · TypeScript · FastAPI</span>
-              <a class="highlight-link" href="https://sentinelops-e4b.pages.dev" target="_blank" rel="noopener noreferrer"><span>Open Live Demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-            </div>
-          </article>
-          <article class="highlight-card reveal">
-            <span class="highlight-badge">Perfect GPA 5.00</span>
-            <h3>HSC &amp; SSC Academic Distinction</h3>
-            <span class="highlight-issuer">BAF Shaheen College &amp; Safiuddin Sarker Academy</span>
-            <p>Achieved GPA 5.00 (All) in Science across both Secondary (2022) and Higher Secondary (2024) board examinations.</p>
-            <div class="highlight-footer">
-              <span class="highlight-meta">2020 – 2024 · Science</span>
-            </div>
-          </article>
-          <article class="highlight-card reveal">
-            <span class="highlight-badge">SE 133 Capstone</span>
-            <h3>Banking Transaction System in C</h3>
-            <span class="highlight-issuer">Daffodil International University</span>
-            <p>Engineered a console banking system with multi-role auth, deposits, withdrawals, transfers, persistent file storage, audit trails, and backup/restore.</p>
-            <div class="highlight-footer">
-              <span class="highlight-meta">C · Multi-Role Auth</span>
-              <a class="highlight-link" href="https://github.com/mdirfanmahmud537/Capstone-Project" target="_blank" rel="noopener noreferrer"><span>View Repository</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-            </div>
-          </article>
-          <article class="highlight-card reveal">
-            <span class="highlight-badge">CGPA 3.50</span>
-            <h3>Undergraduate Software Engineering Standing</h3>
-            <span class="highlight-issuer">Daffodil International University (5th Semester)</span>
-            <p>Maintaining a 3.50 CGPA in Software Engineering while actively building practical systems and web applications.</p>
-            <div class="highlight-footer">
-              <span class="highlight-meta">B.Sc. Software Engineering</span>
-              <a class="highlight-link" href="https://www.linkedin.com/in/md-irfan-mahmud-bb7316375/" target="_blank" rel="noopener noreferrer"><span>LinkedIn Profile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-            </div>
-          </article>
-          <!-- prerender:highlights:end -->
-        </div>
-
-        <div class="github-banner reveal">
-          <div class="github-banner-copy">
-            <h3>Explore More on GitHub (@mdirfanmahmud537)</h3>
-            <p>Browse my public repositories, source files, and ongoing Software Engineering coursework.</p>
-          </div>
-          <div class="github-banner-actions">
-            <a href="https://github.com/mdirfanmahmud537" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              <span>GitHub Profile</span>
-            </a>
-            <a href="https://snake-menia.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>Launch Snake Mania</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-            <a href="https://sentinelops-e4b.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>Launch SentinelOps</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT SECTION -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Contact</span>
@@ -830,7 +740,6 @@
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#timeline">Experience</a>
-          <a href="#highlights">Highlights</a>
           <a href="#contact">Contact</a>
           <a href="assets/cv.pdf" download="Md_Irfan_Mahmud_CV.pdf">Resume</a>
         </nav>
@@ -847,11 +756,11 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="js/portfolio-data.js?v=20261226-6" defer></script>
-  <script src="js/vendor/gsap.min.js?v=20261226-6" defer></script>
-  <script src="js/vendor/ScrollTrigger.min.js?v=20261226-6" defer></script>
-  <script src="js/vendor/lenis.min.js?v=20261226-6" defer></script>
-  <script src="js/main.js?v=20261226-6" defer></script>
-  <script src="js/hero.js?v=20261226-6" defer></script>
+  <script src="js/portfolio-data.js?v=20261226-7" defer></script>
+  <script src="js/vendor/gsap.min.js?v=20261226-7" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=20261226-7" defer></script>
+  <script src="js/vendor/lenis.min.js?v=20261226-7" defer></script>
+  <script src="js/main.js?v=20261226-7" defer></script>
+  <script src="js/hero.js?v=20261226-7" defer></script>
 </body>
 </html>

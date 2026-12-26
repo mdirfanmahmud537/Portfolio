@@ -1,7 +1,7 @@
 // Prerender data-driven sections into index.html (no-JS / SEO content).
 //
 // js/portfolio-data.js stays the single source of truth. This script loads
-// it, renders Skills / Projects / Experience / Education / Highlights (and
+// it, renders Skills / Projects / Experience / Education (and
 // the metrics strip) to the same markup js/main.js builds at runtime, and
 // replaces the marked regions in index.html:
 //   <!-- prerender:skills:start --> ... <!-- prerender:skills:end -->
@@ -104,7 +104,7 @@ function renderProjects() {
       `              <h3>${esc(project.title)}</h3>`,
       `              <p class="project-desc">${esc(project.description)}</p>`,
       '              <ul class="project-features">',
-      ...project.features.map((feat) => `                <li>${esc(feat)}</li>`),
+      ...project.features.slice(0, 3).map((feat) => `                <li>${esc(feat)}</li>`),
       '              </ul>'
     );
     if (project.caseStudy) {
@@ -145,32 +145,13 @@ function renderTimeline(items, titleKey, orgKey, textKey) {
   ].join('\n')).join('\n');
 }
 
-function renderHighlights() {
-  return data.highlights.map((item) => {
-    const lines = [
-      '          <article class="highlight-card reveal">',
-      `            <span class="highlight-badge">${esc(item.badge)}</span>`,
-      `            <h3>${esc(item.title)}</h3>`,
-      `            <span class="highlight-issuer">${esc(item.issuer)}</span>`,
-      `            <p>${esc(item.description)}</p>`,
-      '            <div class="highlight-footer">',
-      `              <span class="highlight-meta">${esc(item.meta)}</span>`
-    ];
-    if (item.url) {
-      lines.push(`              ${link('highlight-link', item.url, item.linkLabel || 'View', 'external', false)}`);
-    }
-    lines.push('            </div>', '          </article>');
-    return lines.join('\n');
-  }).join('\n');
-}
 
 const regions = {
   metrics: renderMetrics(),
   skills: renderSkills(),
   projects: renderProjects(),
   experience: renderTimeline(data.experience, 'role', 'organization', 'description'),
-  education: renderTimeline(data.education, 'degree', 'institution', 'details'),
-  highlights: renderHighlights()
+  education: renderTimeline(data.education, 'degree', 'institution', 'details')
 };
 
 const indexPath = join(root, 'index.html');
