@@ -2,8 +2,12 @@
 // Run from repo root:  node scripts/build.mjs
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
+// Regenerate prerendered sections from js/portfolio-data.js first, so
+// dist/index.html can never drift from the single source of truth.
+execFileSync(process.execPath, [join(root, 'scripts/prerender.mjs')], { cwd: root, stdio: 'inherit' });
 const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
@@ -22,7 +26,7 @@ const minHtml = s => s.replace(/<!--(?!\[)[\s\S]*?-->/g, '').replace(/>\s+</g, '
 const minJs = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\n/gm, '').trim();
 
 for (const [file, fn] of [['css/style.css', minCss], ['index.html', minHtml], ['404.html', minHtml],
-                          ['js/main.js', minJs], ['js/portfolio-data.js', minJs]]) {
+                          ['js/main.js', minJs], ['js/hero.js', minJs], ['js/portfolio-data.js', minJs]]) {
   const p = join(dist, file);
   if (!existsSync(p)) continue;
   const before = readFileSync(p, 'utf8');

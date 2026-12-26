@@ -69,7 +69,7 @@
       a.href = safeUrl(item.url);
       a.setAttribute('aria-label', item.label);
       a.title = item.label;
-      if (item.url.startsWith('http')) {
+      if (typeof item.url === 'string' && item.url.startsWith('http')) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       }
@@ -154,6 +154,9 @@
 
       const media = el('div', 'project-media');
       media.appendChild(buildProjectPicture(project.image));
+      if (project.imageKind === 'illustration') {
+        media.appendChild(el('span', 'project-image-note', 'Illustration \u2014 not a live screenshot'));
+      }
 
       const body = el('div', 'project-body');
       body.appendChild(el('span', 'project-badge', project.badge));
@@ -166,6 +169,21 @@
       });
       body.appendChild(featuresList);
 
+      if (project.caseStudy) {
+        const details = el('details', 'case-study');
+        details.appendChild(el('summary', '', 'Case study'));
+        const list = el('dl', 'case-study-list');
+        [['Problem', project.caseStudy.problem], ['My role', project.caseStudy.role],
+         ['Challenge', project.caseStudy.challenge], ['Result', project.caseStudy.result]
+        ].forEach(([term, text]) => {
+          if (!text) return;
+          list.appendChild(el('dt', '', term));
+          list.appendChild(el('dd', '', text));
+        });
+        details.appendChild(list);
+        body.appendChild(details);
+      }
+
       const tagsWrap = el('div', 'tech-tags');
       project.techStack.forEach((tech) => {
         tagsWrap.appendChild(el('span', 'tech-tag', tech));
@@ -174,7 +192,7 @@
 
       const actions = el('div', 'project-actions');
       actions.appendChild(
-        labelledLink('btn btn-secondary btn-sm', project.githubUrl, 'Source Code', 'github', true)
+        labelledLink('btn btn-secondary btn-sm', project.githubUrl, 'GitHub', 'github', true)
       );
       if (project.liveUrl) {
         actions.appendChild(
@@ -258,6 +276,7 @@
     if (label) label.textContent = stat.label;
   });
 
+  document.documentElement.dataset.portfolioRendered = 'true';
   renderSocials(document.getElementById('hero-socials'));
   renderSocials(document.getElementById('contact-socials'));
   renderSkills();
@@ -281,6 +300,7 @@
     hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
     hamburger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     navMenu.classList.toggle('is-open', open);
+    if (window.__portfolioLenis) open ? window.__portfolioLenis.stop() : window.__portfolioLenis.start();
   }
 
   if (hamburger && navMenu) {
@@ -375,6 +395,14 @@
         { rootMargin: '0px 0px -40px 0px', threshold: 0.05 }
       );
       revealEls.forEach((node) => revealObserver.observe(node));
+      // Safety: never leave in-viewport content invisible if IO misfires
+      // (pin spacer / content-visibility / fast anchor jumps).
+      setTimeout(() => {
+        revealEls.forEach((node) => {
+          const r = node.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) node.classList.add('is-visible');
+        });
+      }, 2500);
     }
   } else {
     document.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
@@ -382,7 +410,9 @@
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.__portfolioLenis) window.__portfolioLenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 
@@ -401,6 +431,7 @@
           item.hidden = !match;
           if (match) item.classList.add('is-visible');
         });
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
   }
@@ -412,26 +443,23 @@
   const previewBtn = document.getElementById('resume-preview-btn');
   const resumeDialog = document.getElementById('resume-dialog');
   const resumeCloseBtn = document.getElementById('resume-close-btn');
-  const resumeDialogBody = document.getElementById('resume-dialog-body');
 
+  // Preview control is a plain link to assets/cv.pdf (works without JS);
+  // with JS it opens the dialog that embeds the same PDF, with a fallback
+  // link inside the dialog if the embed cannot render.
   if (previewBtn && resumeDialog && typeof resumeDialog.showModal === 'function') {
-    previewBtn.addEventListener('click', () => {
-      if (resumeDialogBody && !document.getElementById('resume-preview-img')) {
-        const img = document.createElement('img');
-        img.id = 'resume-preview-img';
-        img.src = safeUrl(data.profile.resumePath);
-        img.alt = 'Resume of Md Irfan Mahmud showing education, skills, and experience';
-        img.width = 557;
-        img.height = 795;
-        resumeDialogBody.appendChild(img);
-      }
+    previewBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (window.__portfolioLenis) window.__portfolioLenis.stop();
       resumeDialog.showModal();
     });
-
+    resumeDialog.addEventListener('close', () => {
+      if (window.__portfolioLenis) window.__portfolioLenis.start();
+      previewBtn.focus();
+    });
     if (resumeCloseBtn) {
       resumeCloseBtn.addEventListener('click', () => resumeDialog.close());
     }
-
     resumeDialog.addEventListener('click', (e) => {
       if (e.target === resumeDialog) resumeDialog.close();
     });
@@ -463,6 +491,7 @@
         });
       }
     };
+    script.onerror = () => { container.hidden = true; };
     document.head.appendChild(script);
   }
   initTurnstile();
@@ -588,8 +617,9 @@
 
       const cfg = data.contactService || {};
       // Only same-origin Worker endpoint or the two known form providers.
+      const onWorkerHost = /(^|\.)workers\.dev$/.test(window.location.hostname);
       const endpoint = cfg.provider === 'worker'
-        ? '/api/contact'
+        ? (onWorkerHost ? '/api/contact' : '')
         : (typeof cfg.endpoint === 'string' ? cfg.endpoint.trim() : '');
       const hasEndpoint =
         endpoint === '/api/contact' ||
@@ -660,6 +690,14 @@
           res.ok &&
           (cfg.provider === 'web3forms' ? body.success === true : body.ok === true);
 
+        if (res.status === 503) {
+          showFormStatus(
+            'info',
+            'Direct form delivery is not yet activated. Your message was not submitted automatically—please reach me on LinkedIn or WhatsApp below.',
+            true
+          );
+          return;
+        }
         if (!accepted) {
           // Generic message: never reflect provider/server error text to visitors.
           throw new Error('submission not accepted');

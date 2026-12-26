@@ -11,7 +11,9 @@ No database. Static files plus a small contact Worker (src/worker.js). Free plan
    ```
    node scripts/build.mjs
    ```
-   (It copies `assets/` and `cv.png` from the repo and minifies CSS/JS/HTML.
+   (It first prerenders the data-driven sections into `index.html`
+   via `scripts/prerender.mjs`, then copies `assets/` (including
+   `assets/cv.pdf`) and `cv.png` from the repo and minifies CSS/JS/HTML.
    If it warns "skip (missing): assets", you are not in the full repo folder.)
 2. Log in to Cloudflare (opens browser, first time only):
    ```

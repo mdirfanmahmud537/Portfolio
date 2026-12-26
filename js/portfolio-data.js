@@ -23,8 +23,8 @@ window.PORTFOLIO_DATA = {
     whatsappDisplay: '+880 1671-754565',
     whatsappUrl: 'https://wa.me/8801671754565',
     openToWork: true,
-    resumePath: 'cv.png',
-    resumeDownloadName: 'Md_Irfan_Mahmud_CV.png',
+    resumePath: 'assets/cv.pdf',
+    resumeDownloadName: 'Md_Irfan_Mahmud_CV.pdf',
     languages: ['English', 'Bangla'],
     socials: [
       { label: 'GitHub', url: 'https://github.com/mdirfanmahmud537', icon: 'github' },
@@ -46,12 +46,15 @@ window.PORTFOLIO_DATA = {
    * Leave endpoint empty ('') until configured; the UI will inform visitors honestly
    * and provide LinkedIn / WhatsApp contact actions without faking submission success.
    */
+  // TODO(owner): no public email is published anywhere on this site or in
+  // assets/cv.pdf. Add one here / in the contact section only if you decide
+  // to make an email address public.
   contactService: {
     // Preferred: provider 'worker' posts to same-origin /api/contact
     // (src/worker.js: server validation + Turnstile + rate limit; the
     // Web3Forms access key then stays a Worker secret, never in this file).
     // Set turnstileSiteKey (public) after creating a Turnstile widget.
-    provider: 'web3forms',
+    provider: 'worker',
     endpoint: '',
     accessKey: '',
     turnstileSiteKey: ''
@@ -61,7 +64,7 @@ window.PORTFOLIO_DATA = {
     { value: '3.50', label: 'DIU CGPA (5th Sem)' },
     { value: '4,252', label: 'Snake Mania Checklist Species' },
     { value: '326', label: 'Fully Profiled Species' },
-    { value: '1,538', label: 'Lines C Capstone' }
+    { value: 'C Banking', label: 'Deposits · Transfers · Role Auth' }
   ],
 
   skills: [
@@ -90,14 +93,14 @@ window.PORTFOLIO_DATA = {
       name: 'Supabase & PostgreSQL',
       category: 'programming',
       focus: 'Relational Data, Auth & Migrations',
-      detail: 'Snake Mania runs on Supabase/PostgreSQL (4,252-species dataset, row-level data, hosted auth); SentinelOps uses PostgreSQL 16.',
+      detail: 'Snake Mania runs on Supabase/PostgreSQL (large species dataset, row-level data, hosted auth); SentinelOps uses PostgreSQL 16.',
       icon: 'layers'
     },
     {
       name: 'C Programming',
       category: 'programming',
       focus: 'Pointers, Structs, Memory & File I/O',
-      detail: 'Built a 1,538-line persistent CLI banking system and core algorithmic exercises.',
+      detail: 'Built a persistent CLI banking system with deposits, transfers and role-based auth, plus core algorithmic exercises.',
       icon: 'code'
     },
     {
@@ -161,6 +164,15 @@ window.PORTFOLIO_DATA = {
         width: 640,
         height: 360
       },
+      // TODO(owner): confirm snake-menia-640 is a current real screenshot
+      // of the live site; refresh it if the homepage has changed.
+      imageKind: 'screenshot',
+      caseStudy: {
+        problem: 'Bring every checklist snake species into one live, offline-ready encyclopedia, without hiding what is not yet verified.',
+        role: 'Built and maintain the product end to end: data model on Supabase/PostgreSQL, frontend, atlas, quiz and 22-language localization.',
+        challenge: 'Labelling venom status for all 4,252 species from sources while keeping the 299 not-yet-verified species visibly unknown, and keeping the site usable offline as a PWA.',
+        result: 'Live at snake-menia.pages.dev with 326 fully profiled species, 3,223 species with a verified photo, a Leaflet world atlas, comparison tool and quiz.'
+      },
       githubUrl: 'https://github.com/mdirfanmahmud537/Snake-Mania',
       liveUrl: 'https://snake-menia.pages.dev',
       liveLabel: 'Live Site'
@@ -184,6 +196,16 @@ window.PORTFOLIO_DATA = {
         width: 640,
         height: 360
       },
+      // TODO(owner): image is an illustration, not a real screenshot.
+      // Replace assets/images/sentinelops.svg with a real dashboard
+      // screenshot and set imageKind to 'screenshot'.
+      imageKind: 'illustration',
+      caseStudy: {
+        problem: 'Monitor websites, APIs, TCP and DNS services and manage the incidents they raise from one platform instead of scattered checks.',
+        role: 'Built the full stack: React + TypeScript dashboard, Python/FastAPI backend, PostgreSQL data layer and a Python host agent.',
+        challenge: 'SSRF-safe scheduled checks, deduplicated incidents with alert cooldowns, JWT auth with owner/admin/engineer/viewer RBAC and workspace isolation, and anomaly detection that reports insufficient data honestly instead of guessing.',
+        result: 'Live demo deployed on Cloudflare Pages + Render + Neon (free tier, backend may take ~1 min to wake), with incidents, alerts, public status pages and an English + Bengali UI.'
+      },
       githubUrl: 'https://github.com/mdirfanmahmud537/SentinelOps',
       liveUrl: 'https://sentinelops-e4b.pages.dev',
       liveLabel: 'Live Demo'
@@ -194,7 +216,7 @@ window.PORTFOLIO_DATA = {
       category: 'systems',
       badge: 'SE 133 Capstone',
       description:
-        'Software Development Capstone Project at Daffodil International University. A 1,538-line modular C console application implementing SRS requirements FR1–FR24 and NFR1–NFR6.',
+        'Software Development Capstone Project at Daffodil International University. A modular C console application implementing SRS requirements FR1–FR24 and NFR1–NFR6.',
       techStack: ['C Language', 'File I/O', 'Structs', 'Multi-Role Auth', 'Audit Log'],
       features: [
         'Role-based authentication for Admin, Staff, and Customer sessions',
@@ -206,6 +228,16 @@ window.PORTFOLIO_DATA = {
         alt: 'Banking Transaction Management System C console architecture preview',
         width: 640,
         height: 360
+      },
+      // TODO(owner): image is an illustration, not a real screenshot.
+      // Replace assets/images/banking-cli.svg with a real terminal
+      // screenshot and set imageKind to 'screenshot'.
+      imageKind: 'illustration',
+      caseStudy: {
+        problem: 'Implement the SE 133 capstone SRS (FR1-FR24, NFR1-NFR6) as a working console banking system in C.',
+        role: 'Engineered the modular C application: account flows, role-based sessions, reports and file persistence.',
+        challenge: 'Multi-role authentication for Admin, Staff and Customer sessions, pipe-delimited text-file persistence with audit trails, and automated backup and restore.',
+        result: 'Deposits, withdrawals, transfers, sorted reports and low-balance alerts working from the console; source is public in the Capstone-Project repository. No live demo: it is a local C program.'
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/Capstone-Project',
       liveUrl: 'https://github.com/mdirfanmahmud537/Capstone-Project/blob/main/banking-transaction-management-system.c',
@@ -229,6 +261,16 @@ window.PORTFOLIO_DATA = {
         alt: 'Academic Work repository structure and C algorithm snippet preview',
         width: 640,
         height: 360
+      },
+      // TODO(owner): image is an illustration, not a real screenshot.
+      // Replace assets/images/academic-work.svg with a real repository
+      // screenshot and set imageKind to 'screenshot'.
+      imageKind: 'illustration',
+      caseStudy: {
+        problem: 'Keep undergraduate coursework findable and reviewable semester by semester instead of scattered lab files.',
+        role: 'Author and maintain the repository: C lab implementations, algorithm exercises and ongoing OOP coursework notes.',
+        challenge: 'A clean semester-wise structure that still shows the progression from C fundamentals to data structures and Java OOP (currently learning).',
+        result: 'Semester-01 C implementations published (prime checks, Armstrong, GCD/LCM, Fibonacci, Floyd\'s Triangle, palindrome and perfect-number algorithms), with later semesters added as coursework progresses.'
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/Academic_Work',
       liveUrl: 'https://github.com/mdirfanmahmud537/Academic_Work/tree/main/Semester-01',
@@ -280,10 +322,10 @@ window.PORTFOLIO_DATA = {
   highlights: [
     {
       badge: 'Live Product',
-      title: 'Snake Mania (4,252 Species)',
+      title: 'Snake Mania',
       issuer: 'Live at snake-menia.pages.dev',
       description:
-        'Built and maintain an offline-capable encyclopedia covering all 4,252 checklist species (326 fully profiled), with source-labelled venom data, Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.',
+        'Built and maintain an offline-capable snake encyclopedia with source-labelled venom data, Leaflet world atlas, 22-language localization, quiz engine, and comparison tools.',
       meta: 'JavaScript · Supabase · PWA',
       url: 'https://snake-menia.pages.dev',
       linkLabel: 'Open Live Site'
@@ -313,8 +355,8 @@ window.PORTFOLIO_DATA = {
       title: 'Banking Transaction System in C',
       issuer: 'Daffodil International University',
       description:
-        'Engineered a 1,538-line console banking system with multi-role auth, persistent file storage, audit trails, and backup/restore.',
-      meta: '1,538 Lines · C',
+        'Engineered a console banking system with multi-role auth, deposits, withdrawals, transfers, persistent file storage, audit trails, and backup/restore.',
+      meta: 'C · Multi-Role Auth',
       url: 'https://github.com/mdirfanmahmud537/Capstone-Project',
       linkLabel: 'View Repository'
     },

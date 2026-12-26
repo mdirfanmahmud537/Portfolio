@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; style-src 'self' 'sha256-OUmEeTcRATYL4pgUX9YYvsdX8N39ilNOVSSslXH6FW8='; style-src-attr 'unsafe-inline'; img-src 'self' https://portfolio.mdirfanmahmud537.workers.dev; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formspree.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; script-src-attr 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self' 'sha256-OUmEeTcRATYL4pgUX9YYvsdX8N39ilNOVSSslXH6FW8='; style-src-attr 'unsafe-inline'; img-src 'self' https://portfolio.mdirfanmahmud537.workers.dev; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formspree.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -8,7 +8,7 @@
   Cross-Origin-Opener-Policy: same-origin
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /css/*
   Cache-Control: public, max-age=31536000, immutable
@@ -17,4 +17,7 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
   Cache-Control: public, max-age=0, must-revalidate

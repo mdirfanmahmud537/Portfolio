@@ -5,7 +5,7 @@
 This repository is preconfigured for static hosting on GitHub Pages at:
 `https://mdirfanmahmud537.github.io/Portfolio/`
 
-All asset paths in `index.html`, `css/style.css`, and `js/portfolio-data.js` are relative (`assets/...`, `css/...`, `js/...`, `cv.png`), so they resolve cleanly under the `/Portfolio/` base path.
+All asset paths in `index.html`, `css/style.css`, and `js/portfolio-data.js` are relative (`assets/...`, `css/...`, `js/...`, `assets/cv.pdf`), so they resolve cleanly under the `/Portfolio/` base path.
 
 ### Deploy Steps
 
@@ -34,7 +34,7 @@ Choose either free static-site provider below:
 
 ### Option A: Web3Forms (Recommended — Free Tier)
 
-1. Visit https://web3forms.com/ and enter `mdirfanmahmud537@gmail.com` to receive your public **Access Key** via email.
+1. Visit https://web3forms.com/ and enter your email address to receive your public **Access Key** via email. (No email address is published in this repo; keep it that way unless you decide otherwise.)
 2. Open `js/portfolio-data.js` and update `contactService`:
    ```js
    contactService: {
@@ -62,9 +62,14 @@ Until one of these is configured, submitting the form displays an honest status 
 
 ---
 
-## 3. Updating Your Resume (`cv.png` or PDF)
+## 3. Updating Your Resume (`assets/cv.pdf`)
 
-1. To keep using an updated `cv.png`, replace `cv.png` in the repository root.
-2. To switch to a PDF resume (e.g., `Md_Irfan_Mahmud_Resume.pdf`), place the PDF in the root or `assets/docs/`, then update:
-   - `profile.resumePath` and `profile.resumeDownloadName` in `js/portfolio-data.js`
-   - The `href` / `download` attributes on the resume links in `index.html`.
+The resume is a selectable-text PDF at `assets/cv.pdf`, generated from the
+transcribed CV content in `scripts/generate-cv.mjs` (plain ASCII,
+uncompressed). It intentionally contains no phone, email or street address.
+
+1. Edit the content lines in `scripts/generate-cv.mjs`, then run
+   `node scripts/generate-cv.mjs`.
+2. `profile.resumePath` in `js/portfolio-data.js` and the resume links in
+   `index.html` already point to `assets/cv.pdf`; keep them in sync if the
+   path ever changes. The old `cv.png` stays in the repo untouched.
