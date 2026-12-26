@@ -9,7 +9,7 @@
   <meta name="author" content="Md Irfan Mahmud">
   <meta name="robots" content="index, follow">
   <!-- CSP also enforced via _headers on Cloudflare (adds frame-ancestors/HSTS); meta copy protects GitHub Pages -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https://portfolio.mdirfanmahmud537.workers.dev; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formspree.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://portfolio.mdirfanmahmud537.workers.dev; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formspree.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
   <link rel="canonical" href="https://mdirfanmahmud537.github.io/Portfolio/">
 
@@ -42,7 +42,7 @@
 
   <script>document.documentElement.classList.add("js")</script>
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261226-2">
+  <link rel="stylesheet" href="css/style.css?v=20261226-3">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -146,82 +146,41 @@
 
   <main id="main-content">
     <!-- HERO SECTION -->
-    <section class="hero-section" id="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Open to Internships &amp; Collaborations</span>
-            </div>
-
-            <h1 class="hero-title" id="hero-heading">
-              Md Irfan Mahmud
-              <span class="hero-role-accent">Software Developer &amp; Software Engineering Student</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              B.Sc. in Software Engineering student at <strong>Daffodil International University</strong> (5th Semester, CGPA 3.50). I build full-stack web applications with <strong>React, TypeScript, Python &amp; FastAPI</strong>, data-backed products on <strong>Supabase / PostgreSQL</strong>, and reliable systems in <strong>C</strong>.
-            </p>
-
-            <p class="motto">&ldquo;Lernen. Entwickeln. Wachsen.&rdquo; <span>Learn. Develop. Grow.</span></p>
-
-            <div class="hero-actions">
-              <a href="#projects" class="btn btn-primary">
-                <span>View Projects</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="cv.png" download="Md_Irfan_Mahmud_CV.png" class="btn btn-secondary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download Resume</span>
-              </a>
-              <button type="button" class="btn btn-ghost" id="resume-preview-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                <span>Preview CV</span>
-              </button>
-            </div>
-
-            <div class="hero-socials">
-              <span class="social-label">Connect</span>
-              <div class="social-list" id="hero-socials"></div>
-            </div>
+    <section class="hero-section hero2" id="hero" aria-labelledby="hero-heading">
+      <div class="hero2-glow" aria-hidden="true"></div>
+      <div class="container hero2-inner">
+        <div class="hero2-stage" id="hero-stage">
+          <div class="status-pill hero2-status"><span class="status-dot" aria-hidden="true"></span><span>Open to Internships &amp; Collaborations</span></div>
+          <h1 class="hero2-word" id="hero-heading" aria-label="Portfolio of Md Irfan Mahmud, Software Developer and Software Engineering Student"><span aria-hidden="true"><span class="hw solid">P</span><span class="hw outline">O</span><span class="hw outline">R</span><span class="hw outline">T</span><span class="hw outline">F</span><span class="hw outline">O</span><span class="hw outline">L</span><span class="hw outline">I</span><span class="hw solid">O</span></span></h1>
+          <div class="hero2-photo" aria-hidden="false">
+            <picture>
+              <source type="image/avif" srcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w" sizes="(max-width: 900px) min(72vw, 300px), 380px">
+              <source type="image/webp" srcset="assets/images/profile-420.webp 420w, assets/images/profile-560.webp 560w, assets/images/profile-760.webp 760w" sizes="(max-width: 900px) min(72vw, 300px), 380px">
+              <img src="assets/images/profile-760.jpg" alt="Portrait of Md Irfan Mahmud, Software Developer and Software Engineering Student" class="hero2-img" width="420" height="560" loading="eager" decoding="async" fetchpriority="high">
+            </picture>
           </div>
-
-          <div class="hero-visual">
-            <div class="portrait-frame">
-              <div class="portrait-card">
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcset="assets/images/profile-420.avif 420w, assets/images/profile-560.avif 560w, assets/images/profile-760.avif 760w"
-                    sizes="(max-width: 900px) min(84vw, 300px), 370px"
-                  >
-                  <source
-                    type="image/webp"
-                    srcset="assets/images/profile-420.webp 420w, assets/images/profile-560.webp 560w, assets/images/profile-760.webp 760w"
-                    sizes="(max-width: 900px) min(84vw, 300px), 370px"
-                  >
-                  <img
-                    src="assets/images/profile-760.jpg"
-                    alt="Portrait of Md Irfan Mahmud, Software Developer and Software Engineering Student"
-                    class="portrait-img"
-                    width="420"
-                    height="560"
-                    loading="eager"
-                    decoding="async"
-                    fetchpriority="high"
-                  >
-                </picture>
-                <div class="portrait-scrim" aria-hidden="true"></div>
-                <div class="portrait-caption">
-                  <span class="portrait-caption-title">MD IRFAN MAHMUD</span>
-                  <span class="portrait-caption-sub">DIU · SWE</span>
-                </div>
+          <div class="fig-cursor fc1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg><span>Irfan</span></div>
+          <div class="fig-cursor fc2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg><span>Snake Mania</span></div>
+          <div class="fig-cursor fc3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg><span>SentinelOps</span></div>
+          <div class="fig-cursor fc4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg><span>DIU · SWE</span></div>
+          <div class="hero2-select" id="hero-select" aria-hidden="true">
+            <span class="sel-h tl"></span><span class="sel-h tr"></span><span class="sel-h bl"></span><span class="sel-h br"></span>
+            <p class="hero2-typed"><span id="hero-typed">Hi, I&rsquo;m Md Irfan Mahmud — Software Developer &amp; Software Engineering Student.</span><span class="type-caret"></span></p>
+          </div>
+          <div class="hero2-cols">
+            <p class="hero2-tagline">Learn.<br>Develop.<br>Grow.</p>
+            <div class="hero2-right">
+              <p class="hero-subtitle">B.Sc. in Software Engineering student at <strong>Daffodil International University</strong> (5th Semester, CGPA 3.50). I build full-stack web applications with <strong>React, TypeScript, Python &amp; FastAPI</strong>, data-backed products on <strong>Supabase / PostgreSQL</strong>, and reliable systems in <strong>C</strong>.</p>
+              <p class="motto">&ldquo;Lernen. Entwickeln. Wachsen.&rdquo;</p>
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-lime"><span>View Projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                <a href="cv.png" download="Md_Irfan_Mahmud_CV.png" class="btn btn-secondary"><span>Download Resume</span></a>
               </div>
+              <button type="button" class="hero2-preview" id="resume-preview-btn">Preview CV</button>
+              <div class="hero-socials"><span class="social-label">Connect</span><div class="social-list" id="hero-socials"></div></div>
             </div>
           </div>
         </div>
-
         <section class="metrics-bar" aria-label="Verified academic and project highlights">
           <div class="metric-item">
             <span class="metric-value">3.50</span>
@@ -607,7 +566,11 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="js/portfolio-data.js?v=20261226-2" defer></script>
-  <script src="js/main.js?v=20261226-2" defer></script>
+  <script src="js/portfolio-data.js?v=20261226-3" defer></script>
+  <script src="js/vendor/gsap.min.js?v=20261226-3" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js?v=20261226-3" defer></script>
+  <script src="js/vendor/lenis.min.js?v=20261226-3" defer></script>
+  <script src="js/main.js?v=20261226-3" defer></script>
+  <script src="js/hero.js?v=20261226-3" defer></script>
 </body>
 </html>
