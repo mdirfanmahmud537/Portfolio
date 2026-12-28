@@ -123,8 +123,11 @@ check('no cv.png in build copy list, README or deploy docs',
   !read('CLOUDFLARE_DEPLOY.md').includes('cv.png') &&
   !existsSync(join(root, 'cv.png')));
 
+// CLS: pin space reserved in CSS, no spacer shift.
+check('hero pinSpacing false + reserved pin distance', hero.includes('pinSpacing: false') && css.includes('html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 130vh)}') && css.includes('+ 75vh'));
+check('social list row reserved', css.includes('.social-list{min-height:44px}'));
 // Cache version + CSP.
-check('cache version 20261226-10', html.includes('?v=20261226-10') && !html.includes('20261226-7'));
+check('cache version 20261228-1', html.includes('?v=20261228-1') && !html.includes('20261226-7'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&

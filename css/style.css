@@ -1648,3 +1648,16 @@ html.lenis,html.lenis body{height:auto}
 .resume-pdf{width:min(680px,100%);height:min(72vh,760px);border:1px solid var(--border-color);border-radius:var(--radius-sm);background:#fff}
 .resume-fallback{font-size:.88rem;color:var(--text-secondary)}
 .resume-fallback a,.resume-pdf a{color:var(--highlight-gold);text-decoration:underline}
+
+/* --- CLS fix 2026-12-28 ---
+   ScrollTrigger pinning used to insert a pin-spacer after first paint,
+   pushing .hero2-cols and everything below down by the pin distance
+   (CLS 0.17). Now pinSpacing:false and the same distance is reserved
+   in CSS from the first paint (html.js is set inline before the
+   stylesheet), so nothing moves when hero.js runs. Reduced-motion /
+   no-JS keep the compact layout with no reserved gap. */
+html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 130vh)}
+@media(max-width:760px){html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 75vh)}}
+@media(prefers-reduced-motion:reduce){html.js .hero2-cols{margin-top:clamp(1.5rem,4vw,2.5rem)}}
+/* Social icons are JS-rendered into an empty list; reserve their row. */
+.social-list{min-height:44px}

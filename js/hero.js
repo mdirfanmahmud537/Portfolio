@@ -79,7 +79,7 @@
     scrollTrigger: {
       trigger: stage, start: 'top 84px',
       end: mobile ? '+=75%' : '+=130%',
-      pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
+      pin: true, pinSpacing: false, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
       onToggle: function (self) {
         cursorTweens.forEach(function (t) { self.isActive ? t.play() : t.pause(); });
       }
