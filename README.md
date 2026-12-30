@@ -1,6 +1,6 @@
 # Md Irfan Mahmud — Personal Portfolio
 
-A fast, accessible, static personal portfolio built with semantic HTML5, modern CSS, and Vanilla JavaScript under the **Obsidian Crimson** design system.
+Personal portfolio of Md Irfan Mahmud, Software Engineering student at Daffodil International University (fifth semester completed, entering the sixth, CGPA 3.70), interested in AI, machine learning and Python.
 
 **Live URL:** https://mdirfanmahmud537.github.io/Portfolio/
 
@@ -39,11 +39,7 @@ Portfolio/
   - Zero external icon/CSS frameworks — lightweight inline SVGs replace Font Awesome.
   - Zero heavy animated blur orbs or layout-thrashing scroll listeners (`IntersectionObserver` used for ScrollSpy, sticky header, back-to-top, and reveal).
 - **Centralized Content Management:** Edit `js/portfolio-data.js`, then run `node scripts/prerender.mjs` — Skills/Projects/Experience/Education are prerendered into `index.html` (marked regions) so content exists without JS, and `js/main.js` re-renders the same markup at runtime. `scripts/build.mjs` runs the prerender automatically; `node scripts/verify.mjs` checks prerender, resume PDF, privacy and contact-form states.
-- **Verified Featured Projects:**
-  1. [Snake Mania](https://snake-menia.pages.dev) ([repo](https://github.com/mdirfanmahmud537/Snake-Mania)) — live encyclopedia covering all 4,252 checklist snake species (326 fully profiled; venom 1,810 / 2,143 / 299 unknown; 3,223 verified photos), offline Leaflet atlas and 22-language i18n.
-  2. [SentinelOps](https://sentinelops-e4b.pages.dev) ([repo](https://github.com/mdirfanmahmud537/SentinelOps)) — React + TypeScript / Python + FastAPI infrastructure monitoring and incident management platform. Live demo deployed (Cloudflare Pages + Render + Neon, free tier; backend may take ~1 min to wake).
-  3. [Banking Transaction Management System](https://github.com/mdirfanmahmud537/Capstone-Project) — C console banking application for SE 133 Capstone (deposits, transfers, role-based auth).
-  4. [Academic_Work](https://github.com/mdirfanmahmud537/Academic_Work) — Semester-organized university coursework and algorithms in C (Java currently learning).
+- **Projects:** [Snake Mania](https://snake-menia.pages.dev) · [SentinelOps](https://sentinelops-e4b.pages.dev) · [ShieldPosture](https://shieldposture.onrender.com) · [Password Strength Checker](https://mdirfanmahmud537.github.io/Password-Strength-Checker/) · [Banking System](https://github.com/mdirfanmahmud537/Capstone-Project) · [Academic Work](https://github.com/mdirfanmahmud537/Academic_Work)
 - **Honest Contact Delivery:** On Cloudflare Workers the form posts to `/api/contact` (server validation, Turnstile, rate limiting; secrets via `wrangler secret put`). On GitHub Pages (github.io) there is no delivery endpoint, so the form clearly shows it is not yet activated and offers Message on LinkedIn / Message on WhatsApp fallback buttons instead of faking success. Web3Forms/Formspree remain documented alternatives in DEPLOYMENT.md.
 
 ---
