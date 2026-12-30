@@ -487,7 +487,7 @@
               <p class="project-desc">Defensive A–F website security scanner: TLS, headers, cookies, DNS.</p>
               <ul class="project-features">
                 <li>Read-only public checks; SSRF-safe by design</li>
-                <li>52 tests; sample scans Snake/Sentinel 72/C, Portfolio 67/C</li>
+                <li>81 tests; sample scans Snake/Sentinel 77/C, Portfolio 72/C</li>
                 <li>No live demo yet — run it locally from the GitHub repository</li>
               </ul>
               <details class="case-study">
@@ -496,7 +496,7 @@
                   <dt>Problem</dt><dd>Site owners rarely know how their externally visible security configuration looks — TLS, headers, cookies and DNS email authentication — or how to fix it.</dd>
                   <dt>My role</dt><dd>Built the FastAPI scanner and static UI: transparent weighted scoring, per-category scores and copy-paste fix snippets for every finding.</dd>
                   <dt>Challenge</dt><dd>Scanning arbitrary domains safely: every resolved IP must be public, redirects re-validated, ports limited to 80/443, with timeouts, size caps and per-IP rate limiting.</dd>
-                  <dt>Result</dt><dd>52 tests passing and real sample scans published in the repo (Snake Mania 72/C, SentinelOps 72/C, Portfolio 67/C; DNS scores 0 on platform subdomains, shown honestly). No live demo yet.</dd>
+                  <dt>Result</dt><dd>81 tests passing and real sample scans published in the repo (Snake Mania 77/C, SentinelOps 77/C, Portfolio 72/C; DNS scores 0 on platform subdomains, shown honestly). No live demo yet.</dd>
                 </dl>
               </details>
               <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">TLS</span><span class="tech-tag">DNS</span><span class="tech-tag">SSRF Protection</span><span class="tech-tag">pytest</span></div>
@@ -515,7 +515,7 @@
               <p class="project-desc">Beginner password checker, 0–100 score — never leaves your device.</p>
               <ul class="project-features">
                 <li>Length, variety, common-password &amp; pattern checks</li>
-                <li>17 tests; web version fully offline, nothing sent</li>
+                <li>32 tests; web version fully offline, nothing sent</li>
                 <li>Live demo on GitHub Pages</li>
               </ul>
               <details class="case-study">
@@ -524,7 +524,7 @@
                   <dt>Problem</dt><dd>Beginners reuse weak, common passwords without knowing why they are weak or how to improve them.</dd>
                   <dt>My role</dt><dd>Built a well-commented Python CLI (hidden input via getpass) and a single-file web version with the same scoring logic.</dd>
                   <dt>Challenge</dt><dd>Honest scoring: entropy estimate, common-password cap, repeat/sequence penalties, and crack-time wording labelled as a rough estimate — with zero network calls.</dd>
-                  <dt>Result</dt><dd>17 tests passing, Python/JS scoring parity verified, live demo on GitHub Pages. Passwords are never stored, logged or sent anywhere.</dd>
+                  <dt>Result</dt><dd>32 tests passing, Python/JS scoring parity verified, live demo on GitHub Pages. Passwords are never stored, logged or sent anywhere.</dd>
                 </dl>
               </details>
               <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">JavaScript</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">pytest</span></div>
