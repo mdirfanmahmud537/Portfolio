@@ -70,7 +70,7 @@ window.PORTFOLIO_DATA = {
     { value: '3.50', label: 'DIU CGPA (5th Sem)' },
     { value: '4,252', label: 'Snake Mania Checklist Species' },
     { value: '326', label: 'Fully Profiled Species' },
-    { value: '2', label: 'Live Projects' }
+    { value: '3', label: 'Live Projects' }
   ],
 
   skills: [
@@ -122,6 +122,13 @@ window.PORTFOLIO_DATA = {
       focus: 'Object-Oriented Programming Coursework',
       detail: 'Learning classes, encapsulation and inheritance through DIU OOP coursework — not yet a production skill.',
       icon: 'terminal'
+    },
+    {
+      name: 'Cyber Security (Defensive)',
+      category: 'tools',
+      focus: 'Security Headers, TLS, SSRF-Safe Scanning',
+      detail: 'ShieldPosture audits HTTPS/TLS, security headers, cookie flags and DNS email authentication with an A–F grade; Password Strength Checker scores passwords fully client-side.',
+      icon: 'cpu'
     },
     {
       name: 'Git & GitHub',
@@ -213,6 +220,66 @@ window.PORTFOLIO_DATA = {
       },
       githubUrl: 'https://github.com/mdirfanmahmud537/SentinelOps',
       liveUrl: 'https://sentinelops-e4b.pages.dev',
+      liveLabel: 'Live Demo'
+    },
+    {
+      id: 'shieldposture',
+      title: 'ShieldPosture — Website Security Posture Scanner',
+      category: 'web',
+      badge: 'Cyber Security · Source Only (No Live Demo Yet)',
+      description:
+        'Defensive A–F website security scanner: TLS, headers, cookies, DNS.',
+      techStack: ['Python', 'FastAPI', 'TLS', 'DNS', 'SSRF Protection', 'pytest'],
+      features: [
+        'Read-only public checks; SSRF-safe by design',
+        '52 tests; sample scans Snake/Sentinel 72/C, Portfolio 67/C',
+        'No live demo yet — run it locally from the GitHub repository'
+      ],
+      image: {
+        fallback: 'assets/images/shieldposture.svg',
+        alt: 'ShieldPosture illustration: shield with an A–F security grade dial',
+        width: 640,
+        height: 360
+      },
+      imageKind: 'illustration',
+      caseStudy: {
+        problem: 'Site owners rarely know how their externally visible security configuration looks — TLS, headers, cookies and DNS email authentication — or how to fix it.',
+        role: 'Built the FastAPI scanner and static UI: transparent weighted scoring, per-category scores and copy-paste fix snippets for every finding.',
+        challenge: 'Scanning arbitrary domains safely: every resolved IP must be public, redirects re-validated, ports limited to 80/443, with timeouts, size caps and per-IP rate limiting.',
+        result: '52 tests passing and real sample scans published in the repo (Snake Mania 72/C, SentinelOps 72/C, Portfolio 67/C; DNS scores 0 on platform subdomains, shown honestly). No live demo yet.'
+      },
+      githubUrl: 'https://github.com/mdirfanmahmud537/ShieldPosture',
+      liveUrl: null,
+      liveLabel: null
+    },
+    {
+      id: 'password-strength-checker',
+      title: 'Password Strength Checker',
+      category: 'web',
+      badge: 'Cyber Security · Beginner · Live Demo',
+      description:
+        'Beginner password checker, 0–100 score — never leaves your device.',
+      techStack: ['Python', 'JavaScript', 'HTML5', 'CSS3', 'pytest'],
+      features: [
+        'Length, variety, common-password & pattern checks',
+        '17 tests; web version fully offline, nothing sent',
+        'Live demo on GitHub Pages'
+      ],
+      image: {
+        fallback: 'assets/images/password-checker.svg',
+        alt: 'Password Strength Checker illustration: password field with a strength meter',
+        width: 640,
+        height: 360
+      },
+      imageKind: 'illustration',
+      caseStudy: {
+        problem: 'Beginners reuse weak, common passwords without knowing why they are weak or how to improve them.',
+        role: 'Built a well-commented Python CLI (hidden input via getpass) and a single-file web version with the same scoring logic.',
+        challenge: 'Honest scoring: entropy estimate, common-password cap, repeat/sequence penalties, and crack-time wording labelled as a rough estimate — with zero network calls.',
+        result: '17 tests passing, Python/JS scoring parity verified, live demo on GitHub Pages. Passwords are never stored, logged or sent anywhere.'
+      },
+      githubUrl: 'https://github.com/mdirfanmahmud537/Password-Strength-Checker',
+      liveUrl: 'https://mdirfanmahmud537.github.io/Password-Strength-Checker/',
       liveLabel: 'Live Demo'
     },
     {

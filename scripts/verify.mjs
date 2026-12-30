@@ -46,9 +46,9 @@ check('fig-cursors hidden on mobile', /@media\(max-width:760px\)\{[^\n]*\.fig-cu
 check('hero GitHub button', html.includes('https://github.com/mdirfanmahmud537" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"'));
 
 // Stats: live-project count, not the old C Banking / line-count metrics.
-check('stats use 2 Live Projects metric',
-  data.stats.some((s) => s.value === '2' && s.label === 'Live Projects') &&
-  html.includes('<span class="metric-value">2</span>') && html.includes('Live Projects') &&
+check('stats use 3 Live Projects metric',
+  data.stats.some((s) => s.value === '3' && s.label === 'Live Projects') &&
+  html.includes('<span class="metric-value">3</span>') && html.includes('Live Projects') &&
   !html.includes('C Banking') && !dataSrc.includes('C Banking'));
 
 // Highlights section removed everywhere (section, nav/footer, data, render).
@@ -127,7 +127,7 @@ check('no cv.png in build copy list, README or deploy docs',
 check('hero pinSpacing false + reserved pin distance', hero.includes('pinSpacing: false') && css.includes('html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 130vh)}') && css.includes('+ 75vh'));
 check('social list row reserved', css.includes('.social-list{min-height:44px}'));
 // Cache version + CSP.
-check('cache version 20261228-1', html.includes('?v=20261228-1') && !html.includes('20261226-7'));
+check('cache version 20261230-1', html.includes('?v=20261230-1') && !html.includes('20261226-7'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&
