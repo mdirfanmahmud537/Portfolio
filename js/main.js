@@ -658,7 +658,11 @@
       }
 
       if (cfg.turnstileSiteKey && !turnstileToken) {
-        showFormStatus('error', 'Please complete the human verification check, then send again.');
+        showFormStatus(
+          'error',
+          'Please complete the human verification check, then send again. If it does not load, reach me on LinkedIn or WhatsApp below.',
+          true
+        );
         return;
       }
 

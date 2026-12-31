@@ -133,7 +133,7 @@ check('no cv.png in build copy list, README or deploy docs',
 check('hero pinSpacing false + reserved pin distance', hero.includes('pinSpacing: false') && css.includes('html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 130vh)}') && css.includes('+ 75vh'));
 check('social list row reserved', css.includes('.social-list{min-height:44px}'));
 // Cache version + CSP.
-check('cache version 20261231-2', html.includes('?v=20261231-2') && !html.includes('20261231-1'));
+check('cache version 20261231-3', html.includes('?v=20261231-3') && !html.includes('20261231-2'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&
@@ -163,6 +163,14 @@ check('worker checks Origin and Turnstile hostname',
   worker.includes("'cross_origin'") && worker.includes('verify.hostname'));
 check('client only posts access key to the real Web3Forms endpoint',
   main.includes("body.delivery.endpoint !== 'https://api.web3forms.com/submit'"));
+check('worker strict JSON content-type + Turnstile fetch failure is JSON 502',
+  worker.includes("contentType !== 'application/json'") &&
+  worker.includes("'turnstile_unavailable'"));
+check('skip link keeps native focus move (not Lenis-intercepted)',
+  hero.includes("classList.contains('skip-link')"));
+check('honeypot field is inert', html.includes('class="hp-field" aria-hidden="true" inert'));
+check('README font list matches shipped fonts',
+  !read('README.md').includes('JetBrains Mono'));
 check('no inflated titles or line-count bragging',
   !/full[- ]stack/i.test(html + dataSrc) && !/lines of code/i.test(html + dataSrc));
 

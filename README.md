@@ -26,7 +26,7 @@ Portfolio/
 │   ├── hero.js                 # GSAP hero animation (vendored GSAP/Lenis in js/vendor/)
 │   └── vendor/                 # Vendored GSAP, ScrollTrigger, Lenis (no CDN)
 ├── assets/
-│   ├── fonts/                  # Self-hosted Latin WOFF2 subsets (Inter, Outfit, JetBrains Mono)
+│   ├── fonts/                  # Self-hosted Latin WOFF2 subsets (Inter, Outfit)
 │   └── images/                 # Optimized AVIF/WebP/SVG images, IM monogram favicons & OG cover
 ├── README.md                   # Project overview and maintenance guide
 └── DEPLOYMENT.md               # GitHub Pages deployment & contact service setup guide

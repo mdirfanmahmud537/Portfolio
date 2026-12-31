@@ -34,6 +34,7 @@
     gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
+        if (a.classList.contains('skip-link')) return; // keep native focus move
         var hash = a.getAttribute('href');
         if (!hash || hash.length < 2) return;
         var t = document.getElementById(hash.slice(1));

@@ -96,12 +96,15 @@ async function handleContact(request, env) {
   if (!env.TURNSTILE_SECRET_KEY || !env.WEB3FORMS_ACCESS_KEY) {
     return json(503, { ok: false, error: 'not_configured' });
   }
-  const contentType = request.headers.get('Content-Type') || '';
-  if (!contentType.includes('application/json')) {
+  const contentType = (request.headers.get('Content-Type') || '')
+    .split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
     return json(415, { ok: false, error: 'unsupported_media_type' });
   }
   const declaredLength = Number(request.headers.get('Content-Length') || 0);
-  if (declaredLength > MAX_BODY_BYTES) return json(413, { ok: false, error: 'too_large' });
+  if (!Number.isFinite(declaredLength) || declaredLength < 0 || declaredLength > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'too_large' });
+  }
 
   const raw = await request.text();
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
@@ -141,10 +144,15 @@ async function handleContact(request, env) {
   verifyBody.append('secret', String(env.TURNSTILE_SECRET_KEY).trim());
   verifyBody.append('response', value.token);
   if (ip !== 'unknown') verifyBody.append('remoteip', ip);
-  const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    body: verifyBody
-  });
+  let verifyRes;
+  try {
+    verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: verifyBody
+    });
+  } catch {
+    return json(502, { ok: false, error: 'turnstile_unavailable' });
+  }
   const verify = await verifyRes.json().catch(() => ({}));
   if (!verifyRes.ok || !verify.success) {
     return json(403, { ok: false, error: 'turnstile_failed' });
