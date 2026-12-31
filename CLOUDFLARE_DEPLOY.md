@@ -45,16 +45,16 @@ under 90, check the LCP element and font loading first.
 ## Contact form: Turnstile + server validation (one-time activation)
 
 The form posts to `/api/contact` (src/worker.js), which validates input
-server-side, verifies Cloudflare Turnstile, rate-limits per IP, and forwards
-to Web3Forms with the access key kept as a Worker secret. Until activated it
-returns 503 and the page falls back to LinkedIn / WhatsApp.
-
-Owner action needed: only you can create the Turnstile widget and the
-Web3Forms key. Until then `turnstileSiteKey` in `js/portfolio-data.js`
-stays `''` (placeholder — do not invent a value) and the form falls back
-to LinkedIn / WhatsApp. Please provide only the public Turnstile
-**Site Key** for `js/portfolio-data.js`; never paste the Secret Key or
-the Web3Forms access key into chat, code, or docs.
+server-side, checks the request Origin, verifies Cloudflare Turnstile
+(including the hostname the token was solved on) and rate-limits per IP.
+Web3Forms' free plan rejects server-side submissions, so after those
+checks the Worker hands its Web3Forms access key (a public identifier by
+design, kept out of the page source as a Worker secret) to that verified
+browser session, which submits directly to Web3Forms. Until both secrets
+are set the endpoint returns 503 and the page falls back to LinkedIn /
+WhatsApp. This is activated: `turnstileSiteKey` in
+`js/portfolio-data.js` holds the public Site Key. Never paste the Secret
+Key or the Web3Forms access key into chat, code, or docs.
 
 1. Cloudflare dashboard → Turnstile → Add widget. Hostname:
    `portfolio.mdirfanmahmud537.workers.dev` (add your custom domain too,

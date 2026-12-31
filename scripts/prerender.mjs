@@ -27,8 +27,11 @@ const esc = (v) => String(v ?? '')
 function safeUrl(url) {
   if (typeof url !== 'string') return '#';
   const trimmed = url.trim();
-  if (!trimmed || trimmed.startsWith('//')) return '#';
-  if (/^(https:|mailto:|tel:)/i.test(trimmed)) return trimmed;
+  // Same hardening as js/main.js: no whitespace/control characters
+  // (split-scheme revival), no backslashes (protocol-relative bypass).
+  if (!trimmed || /[\s\\\u0000-\u001F\u007F]/.test(trimmed)) return '#';
+  if (trimmed.startsWith('//')) return '#';
+  if (/^(https:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
   if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return '#';
   return trimmed;
 }

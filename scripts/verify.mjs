@@ -32,8 +32,9 @@ for (const name of ['metrics', 'skills', 'projects', 'experience', 'education'])
 }
 const escHtml = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 check('all skills prerendered', data.skills.every((s) => html.includes(escHtml(s.name))));
-check('all projects + case studies prerendered',
-  data.projects.every((p) => html.includes(escHtml(p.title)) && html.includes(escHtml(p.caseStudy.result))));
+check('all projects prerendered (title + live/github links)',
+  data.projects.every((p) => html.includes(escHtml(p.title)) &&
+    html.includes(p.githubUrl) && (!p.liveUrl || html.includes(p.liveUrl))));
 check('illustration notes prerendered',
   (html.match(/Illustration — not a live screenshot/g) || []).length ===
     data.projects.filter((p) => p.imageKind === 'illustration').length);
@@ -46,10 +47,13 @@ check('fig-cursors hidden on mobile', /@media\(max-width:760px\)\{[^\n]*\.fig-cu
 check('hero GitHub button', html.includes('https://github.com/mdirfanmahmud537" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"'));
 
 // Stats: live-project count, not the old C Banking / line-count metrics.
-check('stats use 3 Live Projects metric',
-  data.stats.some((s) => s.value === '3' && s.label === 'Live Projects') &&
-  html.includes('<span class="metric-value">3</span>') && html.includes('Live Projects') &&
+check('stats use 4 Live Projects metric',
+  data.stats.some((s) => s.value === '4' && s.label === 'Live Projects') &&
+  html.includes('<span class="metric-value">4</span>') && html.includes('Live Projects') &&
   !html.includes('C Banking') && !dataSrc.includes('C Banking'));
+check('CGPA 3.70 everywhere, no stale 3.50',
+  data.profile.cgpa === '3.70' && html.includes('3.70') &&
+  !html.includes('3.50') && !dataSrc.includes('3.50'));
 
 // Highlights section removed everywhere (section, nav/footer, data, render).
 check('no Highlights section/nav/footer/data/render references',
@@ -91,9 +95,11 @@ if (existsSync(pdfPath)) {
   check('PDF has GitHub + portfolio URLs',
     pdf.includes('https://github.com/mdirfanmahmud537') &&
     pdf.includes('https://mdirfanmahmud537.github.io/Portfolio/'));
-  check('PDF skills: React/TypeScript/Python/FastAPI/PostgreSQL/C, Java learning',
-    ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Java \\(currently learning\\)']
-      .every((t) => pdf.includes(t)) && /Programming and CS: C,/.test(pdf));
+  check('PDF identity: Software Engineering Student, CGPA 3.70, demo links',
+    pdf.includes('(Software Engineering Student)') && pdf.includes('CGPA 3.70') &&
+    pdf.includes('https://shieldposture.onrender.com') &&
+    pdf.includes('https://password-strength-checker-3m90.onrender.com') &&
+    !pdf.includes('3.50'));
   check('PDF has no MS Word/PowerPoint', !/MS Word|PowerPoint/.test(pdf));
 }
 
@@ -127,7 +133,7 @@ check('no cv.png in build copy list, README or deploy docs',
 check('hero pinSpacing false + reserved pin distance', hero.includes('pinSpacing: false') && css.includes('html.js .hero2-cols{margin-top:calc(clamp(1.5rem,4vw,2.5rem) + 130vh)}') && css.includes('+ 75vh'));
 check('social list row reserved', css.includes('.social-list{min-height:44px}'));
 // Cache version + CSP.
-check('cache version 20261230-1', html.includes('?v=20261230-1') && !html.includes('20261226-7'));
+check('cache version 20261231-2', html.includes('?v=20261231-2') && !html.includes('20261231-1'));
 // SVG icons parsed via DOMParser need the SVG namespace or they render blank.
 check('iconNode adds SVG xmlns for DOMParser',
   main.includes("'<svg xmlns=\"http://www.w3.org/2000/svg\"'") &&
@@ -138,6 +144,27 @@ check('CSP allows same-origin PDF object + inline script hash in script-src',
 check('_headers CSP mirrors meta CSP',
   read('_headers').includes("object-src 'self'") &&
   read('_headers').includes("'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='"));
+
+// Security regressions: no HTML sinks, hardened safeUrl in both copies,
+// tight CSP (no unused formspree origin), worker validation guards.
+check('no innerHTML/eval/document.write sinks in main/hero',
+  !/\.innerHTML|\.outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(main + hero));
+check('safeUrl rejects whitespace/backslash in main + prerender',
+  main.includes('[\\s\\\\\\u0000-\\u001F\\u007F]') &&
+  prerender.includes('[\\s\\\\\\u0000-\\u001F\\u007F]'));
+check('CSP connect-src has no unused formspree origin',
+  !html.includes('formspree.io') && !read('_headers').includes('formspree.io'));
+check('referrer meta present for GitHub Pages (no header control there)',
+  html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'));
+const worker = read('src/worker.js');
+check('worker rejects CRLF in name/subject/email',
+  /name\.length > LIMITS\.name \|\| \/\[\\r\\n\]\/\.test\(name\)/.test(worker));
+check('worker checks Origin and Turnstile hostname',
+  worker.includes("'cross_origin'") && worker.includes('verify.hostname'));
+check('client only posts access key to the real Web3Forms endpoint',
+  main.includes("body.delivery.endpoint !== 'https://api.web3forms.com/submit'"));
+check('no inflated titles or line-count bragging',
+  !/full[- ]stack/i.test(html + dataSrc) && !/lines of code/i.test(html + dataSrc));
 
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log('\nAll checks passed');

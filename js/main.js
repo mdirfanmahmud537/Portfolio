@@ -35,8 +35,14 @@
   function safeUrl(url) {
     if (typeof url !== 'string') return '#';
     const trimmed = url.trim();
-    if (!trimmed || trimmed.startsWith('//')) return '#';
-    if (/^(https:|mailto:|tel:)/i.test(trimmed)) return trimmed;
+    // Reject whitespace/control characters anywhere (browsers strip tabs
+    // and newlines inside URLs, which would revive a split scheme such
+    // as "java<TAB>script:") and backslashes ("/\evil.example" and
+    // "\\evil.example" resolve as protocol-relative URLs). Spaces and
+    // commas would also break out of srcset candidate lists.
+    if (!trimmed || /[\s\\\u0000-\u001F\u007F]/.test(trimmed)) return '#';
+    if (trimmed.startsWith('//')) return '#';
+    if (/^(https:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
     if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return '#';
     return trimmed;
   }
@@ -458,7 +464,7 @@
   // fallback is shown instead and nothing is submitted.
   function resolveContact() {
     const cfg = data.contactService || {};
-    const onWorkerHost = /(^|\.)workers\.dev$/.test(window.location.hostname);
+    const onWorkerHost = window.location.hostname === 'portfolio.mdirfanmahmud537.workers.dev';
     const endpoint = cfg.provider === 'worker'
       ? (onWorkerHost ? '/api/contact' : '')
       : (typeof cfg.endpoint === 'string' ? cfg.endpoint.trim() : '');
@@ -489,11 +495,25 @@
           theme: 'dark',
           callback: (token) => { turnstileToken = token; },
           'expired-callback': () => { turnstileToken = ''; },
-          'error-callback': () => { turnstileToken = ''; }
+          'error-callback': () => {
+            turnstileToken = '';
+            showFormStatus(
+              'error',
+              'Human verification could not load, so the form cannot send right now. Please reach me on LinkedIn or WhatsApp below.',
+              true
+            );
+          }
         });
       }
     };
-    script.onerror = () => { container.hidden = true; };
+    script.onerror = () => {
+      container.hidden = true;
+      showFormStatus(
+        'error',
+        'Human verification could not load, so the form cannot send right now. Please reach me on LinkedIn or WhatsApp below.',
+        true
+      );
+    };
     document.head.appendChild(script);
   }
   initTurnstile();
@@ -695,7 +715,20 @@
         // submissions, so the browser now submits directly to
         // Web3Forms with the access key the Worker handed over.
         if (accepted && cfg.provider === 'worker' && body.delivery) {
-          const deliverRes = await fetch(body.delivery.endpoint, {
+          // Never post the access key to an endpoint the response
+          // merely claims: only the real Web3Forms endpoint is valid.
+          if (
+            body.delivery.endpoint !== 'https://api.web3forms.com/submit' ||
+            typeof body.delivery.access_key !== 'string' ||
+            !body.delivery.access_key
+          ) {
+            throw new Error('unexpected delivery endpoint');
+          }
+          const deliverController = new AbortController();
+          const deliverTimeoutId = setTimeout(() => deliverController.abort(), 15000);
+          let deliverRes;
+          try {
+            deliverRes = await fetch(body.delivery.endpoint, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -709,8 +742,12 @@
               subject: `[Portfolio] ${subject}`,
               message,
               botcheck: false
-            })
-          });
+            }),
+              signal: deliverController.signal
+            });
+          } finally {
+            clearTimeout(deliverTimeoutId);
+          }
           const delivered = await deliverRes.json().catch(() => ({}));
           // Web3Forms answers success:true for its placeholder key
           // without sending anything; never treat that as delivered.
@@ -742,6 +779,11 @@
           'Thank you — your message has been delivered successfully. I will respond as soon as possible.'
         );
       } catch (err) {
+        // A Turnstile token is single-use: clear and reset it after any
+        // failed attempt so the next try gets a fresh token instead of
+        // failing verification with the consumed one.
+        turnstileToken = '';
+        if (window.turnstile) window.turnstile.reset();
         showFormStatus(
           'error',
           'Unable to deliver via the form service. You can reach me directly on LinkedIn or WhatsApp below.',

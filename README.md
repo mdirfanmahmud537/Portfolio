@@ -2,7 +2,7 @@
 
 Personal portfolio of Md Irfan Mahmud, Software Engineering student at Daffodil International University (fifth semester completed, entering the sixth, CGPA 3.70), interested in AI, machine learning and Python.
 
-**Live URL:** https://mdirfanmahmud537.github.io/Portfolio/
+**Live URLs:** https://portfolio.mdirfanmahmud537.workers.dev (Cloudflare Workers, contact form active) · https://mdirfanmahmud537.github.io/Portfolio/ (GitHub Pages mirror, form fallback)
 
 ---
 
@@ -15,12 +15,16 @@ Portfolio/
 ├── robots.txt                  # Search engine crawl directives
 ├── sitemap.xml                 # Canonical sitemap
 ├── assets/cv.pdf               # Selectable-text resume PDF (scripts/generate-cv.mjs)
-├── profile.jpg                 # Original source portrait
+├── _headers                    # Cloudflare security/cache headers
+├── src/worker.js               # Contact endpoint (/api/contact, Turnstile)
+├── scripts/                    # prerender.mjs, build.mjs, verify.mjs, generate-cv.mjs
 ├── css/
 │   └── style.css               # Obsidian Crimson design system & responsive layout
 ├── js/
 │   ├── portfolio-data.js       # Centralized data config (profile, projects, skills, contact)
-│   └── main.js                 # Safe DOM rendering, IntersectionObserver, filters & form handler
+│   ├── main.js                 # Safe DOM rendering, IntersectionObserver, filters & form handler
+│   ├── hero.js                 # GSAP hero animation (vendored GSAP/Lenis in js/vendor/)
+│   └── vendor/                 # Vendored GSAP, ScrollTrigger, Lenis (no CDN)
 ├── assets/
 │   ├── fonts/                  # Self-hosted Latin WOFF2 subsets (Inter, Outfit, JetBrains Mono)
 │   └── images/                 # Optimized AVIF/WebP/SVG images, IM monogram favicons & OG cover

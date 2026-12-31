@@ -36,7 +36,7 @@
       a.addEventListener('click', function (e) {
         var hash = a.getAttribute('href');
         if (!hash || hash.length < 2) return;
-        var t = document.querySelector(hash);
+        var t = document.getElementById(hash.slice(1));
         if (!t) return;
         e.preventDefault();
         if (hash === '#hero') lenis.scrollTo(0);

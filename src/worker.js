@@ -23,7 +23,8 @@ function json(status, body) {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'no-referrer'
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; sandbox"
     }
   });
 }
@@ -41,7 +42,9 @@ export function validateSubmission(input) {
   const email = clean(input.email);
   const subject = clean(input.subject);
   const message = clean(input.message);
-  if (name.length < 2 || name.length > LIMITS.name) return { error: 'invalid_name' };
+  if (name.length < 2 || name.length > LIMITS.name || /[\r\n]/.test(name)) {
+    return { error: 'invalid_name' };
+  }
   if (
     email.length > LIMITS.email ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ||
@@ -65,20 +68,27 @@ async function sha256Hex(text) {
 
 // Approximate rate limit via Cache API (per Cloudflare colo). For a hard
 // global limit, also add a dashboard WAF rate-limiting rule on /api/contact.
-async function rateLimited(ip) {
-  if (typeof caches === 'undefined' || !caches.default) return false;
-  const key = new Request(`https://rate-limit.invalid/contact/${await sha256Hex(ip)}`);
-  const cache = caches.default;
-  const hit = await cache.match(key);
-  const count = hit ? Number(await hit.text()) || 0 : 0;
-  if (count >= RATE_LIMIT_MAX) return true;
-  await cache.put(
-    key,
+async function rateLimitKey(ip) {
+  return new Request(`https://rate-limit.invalid/contact/${await sha256Hex(ip)}`);
+}
+
+async function rateLimitCount(ip) {
+  if (typeof caches === 'undefined' || !caches.default) return 0;
+  const hit = await caches.default.match(await rateLimitKey(ip));
+  return hit ? Number(await hit.text()) || 0 : 0;
+}
+
+// Only successful, Turnstile-verified submissions consume quota, so
+// failed attempts (or a shared NAT address) cannot lock out a visitor
+// who never actually sent anything.
+async function recordSubmission(ip, count) {
+  if (typeof caches === 'undefined' || !caches.default) return;
+  await caches.default.put(
+    await rateLimitKey(ip),
     new Response(String(count + 1), {
       headers: { 'Cache-Control': `public, max-age=${RATE_LIMIT_WINDOW_SECONDS}` }
     })
   );
-  return false;
 }
 
 async function handleContact(request, env) {
@@ -107,8 +117,24 @@ async function handleContact(request, env) {
   const { value, error } = validateSubmission(input);
   if (error) return json(400, { ok: false, error });
 
+  // Same-origin only: browsers send Origin on POST; reject cross-site
+  // callers outright instead of relying on CORS preflight alone.
+  const origin = request.headers.get('Origin');
+  if (origin) {
+    let originHost = '';
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      originHost = '';
+    }
+    if (originHost !== new URL(request.url).host) {
+      return json(403, { ok: false, error: 'cross_origin' });
+    }
+  }
+
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  if (await rateLimited(ip)) return json(429, { ok: false, error: 'rate_limited' });
+  const priorCount = await rateLimitCount(ip);
+  if (priorCount >= RATE_LIMIT_MAX) return json(429, { ok: false, error: 'rate_limited' });
 
   // Verify Turnstile server-side (the only trustworthy check).
   const verifyBody = new FormData();
@@ -120,7 +146,15 @@ async function handleContact(request, env) {
     body: verifyBody
   });
   const verify = await verifyRes.json().catch(() => ({}));
-  if (!verify.success) return json(403, { ok: false, error: 'turnstile_failed' });
+  if (!verifyRes.ok || !verify.success) {
+    return json(403, { ok: false, error: 'turnstile_failed' });
+  }
+  // The token must have been solved on this hostname, not replayed
+  // from another site that happens to share the widget.
+  if (verify.hostname && verify.hostname !== new URL(request.url).hostname) {
+    return json(403, { ok: false, error: 'turnstile_failed' });
+  }
+  await recordSubmission(ip, priorCount);
 
   // Web3Forms' free plan rejects server-side submissions (403 "This
   // method is not allowed"; server use needs a paid plan + IP

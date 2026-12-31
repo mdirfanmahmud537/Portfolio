@@ -42,6 +42,7 @@ window.PORTFOLIO_DATA = {
    * Supported providers:
    *  1. 'web3forms' -> endpoint: 'https://api.web3forms.com/submit', accessKey: 'YOUR_PUBLIC_ACCESS_KEY'
    *  2. 'formspree' -> endpoint: 'https://formspree.io/f/YOUR_FORM_ID', accessKey: ''
+   *     (also add https://formspree.io to CSP connect-src in index.html + _headers)
    *
    * Leave endpoint empty ('') until configured; the UI will inform visitors honestly
    * and provide LinkedIn / WhatsApp contact actions without faking submission success.
@@ -87,7 +88,7 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: 'snake-mania',
-      title: 'Snake Mania — Interactive Snake Encyclopedia',
+      title: 'Snake Mania',
       category: 'web',
       badge: 'Live',
       description:
@@ -168,11 +169,12 @@ window.PORTFOLIO_DATA = {
       category: 'web',
       badge: 'Beginner · Live Demo',
       description:
-        'A beginner-friendly password strength checker. Free hosting sleeps when idle; first load may be slow.',
+        'A beginner-friendly password strength checker.',
       techStack: ['Python', 'JavaScript', 'HTML5', 'CSS3', 'pytest'],
       features: [
         'Checks length, variety and common patterns',
-        'The password never leaves your device'
+        'The password never leaves your device',
+        'Free hosting sleeps when idle; first load may be slow'
       ],
       image: {
         fallback: 'assets/images/password-checker.svg',
@@ -201,7 +203,7 @@ window.PORTFOLIO_DATA = {
         webp: 'assets/images/banking-cli-640.webp',
         webp2x: 'assets/images/banking-cli-960.webp',
         fallback: 'assets/images/banking-cli-640.webp',
-        alt: 'Banking Transaction Management System terminal screenshot: account created and deposit successful',
+        alt: 'Banking System (Capstone) terminal screenshot: account created and deposit successful',
         width: 640,
         height: 360
       },

@@ -37,8 +37,8 @@ So on github.io the form immediately shows a clear notice that direct
 delivery is not yet activated on this host, with **Message on LinkedIn** and
 **Message on WhatsApp** buttons (the Direct Channels cards beside the form
 link to the same places), and submitting sends nothing — no fake success.
-`turnstileSiteKey` in `js/portfolio-data.js` stays `''` until the owner
-creates a Turnstile widget and provides the public Site Key.
+`turnstileSiteKey` in `js/portfolio-data.js` holds the public Site Key
+(safe to publish); the Secret Key exists only as a Worker secret.
 
 To activate delivery on GitHub Pages itself instead, choose either free static-site provider below:
 
@@ -54,7 +54,7 @@ To activate delivery on GitHub Pages itself instead, choose either free static-s
      turnstileSiteKey: ''
    }
    ```
-   *(Note: Web3Forms Access Keys are public identifiers designed for client-side HTML/JS forms, not secret tokens.)*
+   *(Note: Web3Forms Access Keys are public identifiers designed for client-side HTML/JS forms, not secret tokens. The CSP `connect-src` already allows `https://api.web3forms.com`.)*
 
 ### Option B: Formspree (Free Tier)
 
@@ -69,6 +69,9 @@ To activate delivery on GitHub Pages itself instead, choose either free static-s
      turnstileSiteKey: ''
    }
    ```
+   Also add `https://formspree.io` to the CSP `connect-src` in both
+   `index.html` (meta CSP) and `_headers` — it is intentionally absent
+   while the Worker provider is in use, so the policy stays tight.
 
 Until one of these (or the Cloudflare Worker) is configured, the form displays an honest status notice up front and on submit, with **Message on LinkedIn** and **Message on WhatsApp** fallback buttons (no fake success).
 
