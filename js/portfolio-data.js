@@ -168,7 +168,7 @@ window.PORTFOLIO_DATA = {
       category: 'web',
       badge: 'Beginner · Live Demo',
       description:
-        'A beginner-friendly password strength checker.',
+        'A beginner-friendly password strength checker. Free hosting sleeps when idle; first load may be slow.',
       techStack: ['Python', 'JavaScript', 'HTML5', 'CSS3', 'pytest'],
       features: [
         'Checks length, variety and common patterns',
@@ -182,7 +182,7 @@ window.PORTFOLIO_DATA = {
       },
       imageKind: 'illustration',
       githubUrl: 'https://github.com/mdirfanmahmud537/Password-Strength-Checker',
-      liveUrl: 'https://mdirfanmahmud537.github.io/Password-Strength-Checker/',
+      liveUrl: 'https://password-strength-checker-3m90.onrender.com',
       liveLabel: 'Live Demo'
     },
     {

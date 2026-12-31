@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /FB 5 0 R /FR 6 0 R >> >> /Contents 4 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R] >>
 endobj
 4 0 obj
-<< /Length 2879 >>
+<< /Length 2869 >>
 stream
 BT /FB 22 Tf 56 764.0 Td (MD IRFAN MAHMUD) Tj ET
 BT /FB 13 Tf 56 743.0 Td (Software Engineering Student) Tj ET
@@ -31,7 +31,7 @@ BT /FR 10.5 Tf 56 467.5 Td (https://sentinelops-e4b.pages.dev) Tj ET
 BT /FB 10.5 Tf 56 446.0 Td (ShieldPosture - a simple website security checker) Tj ET
 BT /FR 10.5 Tf 56 430.5 Td (https://shieldposture.onrender.com) Tj ET
 BT /FB 10.5 Tf 56 409.0 Td (Password Strength Checker - a beginner-friendly password checker) Tj ET
-BT /FR 10.5 Tf 56 393.5 Td (https://mdirfanmahmud537.github.io/Password-Strength-Checker/) Tj ET
+BT /FR 10.5 Tf 56 393.5 Td (https://password-strength-checker-3m90.onrender.com) Tj ET
 BT /FB 10.5 Tf 56 372.0 Td (Banking System \(C\) - semester 4 capstone project) Tj ET
 BT /FB 12 Tf 56 344.0 Td (SKILLS AND INTERESTS) Tj ET
 BT /FR 10.5 Tf 56 325.5 Td (Studied: C, data structures, databases, software requirements, Java OOP, algorithms) Tj ET
@@ -74,7 +74,7 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [56 427.5 253 442.5] /Border [0 0 0] /A << /S /URI /URI (https://shieldposture.onrender.com) >> >>
 endobj
 13 0 obj
-<< /Type /Annot /Subtype /Link /Rect [56 390.5 409 405.5] /Border [0 0 0] /A << /S /URI /URI (https://mdirfanmahmud537.github.io/Password-Strength-Checker/) >> >>
+<< /Type /Annot /Subtype /Link /Rect [56 390.5 351 405.5] /Border [0 0 0] /A << /S /URI /URI (https://password-strength-checker-3m90.onrender.com) >> >>
 endobj
 14 0 obj
 << /Title (Md Irfan Mahmud - CV) /Author (Md Irfan Mahmud) /Subject (Software Engineering Student) >>
@@ -86,18 +86,18 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000307 00000 n 
-0000003238 00000 n 
-0000003340 00000 n 
-0000003437 00000 n 
-0000003608 00000 n 
-0000003760 00000 n 
-0000003922 00000 n 
-0000004069 00000 n 
-0000004220 00000 n 
-0000004372 00000 n 
-0000004551 00000 n 
+0000003228 00000 n 
+0000003330 00000 n 
+0000003427 00000 n 
+0000003598 00000 n 
+0000003750 00000 n 
+0000003912 00000 n 
+0000004059 00000 n 
+0000004210 00000 n 
+0000004362 00000 n 
+0000004531 00000 n 
 trailer
 << /Size 15 /Root 1 0 R /Info 14 0 R >>
 startxref
-4669
+4649
 %%EOF
